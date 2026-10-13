@@ -1,5 +1,44 @@
-const { app, BrowserWindow, Menu, shell } = require("electron");
+const { app, BrowserWindow, Menu, shell, ipcMain } = require("electron");
 const path = require("path");
+const fs = require("fs");
+
+const dataFile = () => path.join(app.getPath("userData"), "data.json");
+const backupDir = () => path.join(app.getPath("userData"), "backups");
+let lastSnap = 0;
+
+// Keep a timestamped copy of the previous data at most once per hour; keep the newest 30.
+function snapshot() {
+  try {
+    if (!fs.existsSync(dataFile()) || Date.now() - lastSnap < 3600e3) return;
+    fs.mkdirSync(backupDir(), { recursive: true });
+    const ts = new Date().toISOString().replace(/[:.]/g, "-");
+    fs.copyFileSync(dataFile(), path.join(backupDir(), "data-" + ts + ".json"));
+    lastSnap = Date.now();
+    const files = fs.readdirSync(backupDir()).filter(f => f.startsWith("data-")).sort();
+    files.slice(0, Math.max(0, files.length - 30)).forEach(f => fs.unlinkSync(path.join(backupDir(), f)));
+  } catch (e) {}
+}
+const trusted = (e) => e.senderFrame && e.senderFrame.url.startsWith("file://");
+
+ipcMain.on("store:load", (e) => {
+  if (!trusted(e)) { e.returnValue = null; return; }
+  try { e.returnValue = fs.existsSync(dataFile()) ? fs.readFileSync(dataFile(), "utf8") : null; }
+  catch (err) { e.returnValue = null; }
+});
+ipcMain.on("store:save", (e, json) => {
+  if (!trusted(e)) { e.returnValue = false; return; }
+  try {
+    if (typeof json !== "string") throw new Error("bad");
+    JSON.parse(json);
+    snapshot();
+    const tmp = dataFile() + ".tmp";
+    fs.writeFileSync(tmp, json, "utf8");
+    fs.renameSync(tmp, dataFile());
+    e.returnValue = true;
+  } catch (err) { e.returnValue = false; }
+});
+ipcMain.on("store:info", (e) => { e.returnValue = { dir: app.getPath("userData") }; });
+ipcMain.on("store:open", (e) => { if (trusted(e)) shell.openPath(app.getPath("userData")); });
 
 if (!app.requestSingleInstanceLock()) app.quit();
 
@@ -11,6 +50,7 @@ function createWindow() {
     title: "أداة التراخيص",
     autoHideMenuBar: true,
     webPreferences: {
+      preload: path.join(__dirname, "preload.js"),
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: true,

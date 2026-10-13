@@ -17,7 +17,7 @@
     "appId": "com.shop.licensetool",
     "productName": "LicenseTool",
     "directories": { "output": "release" },
-    "files": ["main.js", "app/**", "package.json"],
+    "files": ["main.js", "preload.js", "app/**", "package.json"],
     "win": { "target": "portable", "artifactName": "LicenseTool-${version}.exe" }
   }
 }
