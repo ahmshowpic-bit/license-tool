@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أداة التراخيص</title>
+<style>
+:root{
+  --bg:#eceff1; --surface:#ffffff; --ink:#15222b; --muted:#5c6b75; --line:#d5dce1;
+  --teal:#0e6a6a; --teal-ink:#ffffff; --teal-soft:#dff0ef;
+  --brass:#8a6100; --brass-soft:#fbefc9;
+  --red:#b3261e; --red-soft:#fbe4e2;
+  --green:#1b7a48; --green-soft:#ddf1e5;
+  --tag:#fff8e1; --tag-line:#c9a227;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#10171c; --surface:#18222a; --ink:#e6edf1; --muted:#97a6b0; --line:#2b3a45;
+    --teal:#4fc3c0; --teal-ink:#06201f; --teal-soft:#15393a;
+    --brass:#e5b84a; --brass-soft:#3a2f10;
+    --red:#ff8a80; --red-soft:#3d1a18;
+    --green:#6fd49b; --green-soft:#143525;
+    --tag:#2a2512; --tag-line:#a8872a;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",system-ui,sans-serif;font-size:16px;line-height:1.6;min-height:100vh}
+.mono{font-family:Consolas,"Courier New",monospace;direction:ltr;unicode-bidi:plaintext}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:16px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0 14px}
+header.top h1{font-size:20px;margin:0;font-weight:700}
+header.top small{color:var(--muted);display:block;font-weight:400;font-size:13px}
+nav.tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin-bottom:18px;overflow-x:auto}
+nav.tabs button{background:none;border:0;padding:10px 16px;cursor:pointer;color:var(--muted);font-weight:600;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap}
+nav.tabs button[aria-selected="true"]{color:var(--teal);border-bottom-color:var(--teal)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px}
+.panel+.panel{margin-top:16px}
+h2{font-size:17px;margin:0 0 12px}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+input[type=text],input[type=password],input[type=number],input[type=search],select,textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:7px;background:var(--bg);}
+textarea{resize:vertical;min-height:90px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:7px;padding:8px 14px;cursor:pointer;font-weight:600}
+.btn:hover{background:var(--bg)}
+.btn.primary{background:var(--teal);color:var(--teal-ink);border-color:var(--teal)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.danger{color:var(--red);border-color:var(--red)}
+.btn.sm{padding:4px 10px;font-size:14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip-btn{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:3px 12px;font-size:14px;cursor:pointer}
+.chip-btn:hover{border-color:var(--teal);color:var(--teal)}
+.hint{color:var(--muted);font-size:13px;margin-top:4px}
+.note{border-radius:8px;padding:10px 12px;margin-top:12px;font-size:15px}
+.note.info{background:var(--teal-soft)}
+.note.warn{background:var(--brass-soft)}
+.note.bad{background:var(--red-soft)}
+.note.ok{background:var(--green-soft)}
+.note b{font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.stat b{font-size:26px;display:block;line-height:1.2}
+.stat span{color:var(--muted);font-size:13px}
+.stat.warn b{color:var(--brass)} .stat.bad b{color:var(--red)} .stat.ok b{color:var(--green)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:right;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:13px;color:var(--muted);font-weight:600}
+.badge{display:inline-block;padding:1px 10px;border-radius:99px;font-size:13px;font-weight:700}
+.badge.ok{background:var(--green-soft);color:var(--green)}
+.badge.warn{background:var(--brass-soft);color:var(--brass)}
+.badge.bad{background:var(--red-soft);color:var(--red)}
+.count{display:inline-block;min-width:24px;text-align:center;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:0 6px;font-weight:700}
+.banner{background:var(--brass-soft);color:var(--brass);border-radius:8px;padding:8px 12px;margin-bottom:14px;font-size:14px;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+
+/* The license tag: the one memorable element */
+.tag{position:relative;background:var(--tag);border:2px dashed var(--tag-line);border-radius:6px;padding:18px 18px 14px 18px;margin-top:16px}
+.tag::before,.tag::after{content:"";position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:var(--surface);border:2px dashed var(--tag-line);transform:translateY(-50%)}
+.tag::before{right:-9px}.tag::after{left:-9px}
+.tag .who{font-size:18px;font-weight:700}
+.tag .meta{color:var(--muted);font-size:14px;margin-bottom:10px}
+.tag .code{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px;font-size:13px;word-break:break-all;max-height:130px;overflow:auto;user-select:all}
+
+.lock{max-width:420px;margin:8vh auto}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);padding:18px;width:min(680px,94vw)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 18px;border-radius:8px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
+.toast.show{opacity:1}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+
+  <!-- Lock / setup screen -->
+  <div id="gate" class="lock hidden">
+    <div class="panel">
+      <h1 id="gateTitle" style="font-size:20px;margin:0 0 6px"></h1>
+      <p id="gateText" class="hint" style="margin:0 0 14px"></p>
+      <label for="pw">كلمة السر</label>
+      <input type="password" id="pw" autocomplete="off">
+      <div id="pw2Box" class="hidden" style="margin-top:10px">
+        <label for="pw2">أعد كتابة كلمة السر</label>
+        <input type="password" id="pw2" autocomplete="off">
+      </div>
+      <div id="gateErr" class="note bad hidden"></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn primary" id="gateBtn"></button>
+        <button class="btn" id="restoreLink">استعادة من نسخة احتياطية</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main app -->
+  <div id="main" class="hidden">
+    <header class="top">
+      <h1>أداة التراخيص <small>تعمل بدون إنترنت، والبيانات محفوظة في هذا المتصفح</small></h1>
+      <button class="btn sm" id="lockBtn">قفل الأداة</button>
+    </header>
+    <div id="bkBanner" class="banner hidden"><span id="bkText"></span><button class="btn sm" id="bkNow">حفظ نسخة احتياطية الآن</button></div>
+
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="issue" aria-selected="true">إصدار ترخيص</button>
+      <button role="tab" data-tab="clients" aria-selected="false">العملاء <span class="count" id="cCount">0</span></button>
+      <button role="tab" data-tab="tools" aria-selected="false">المفتاح والنسخ الاحتياطي</button>
+    </nav>
+
+    <!-- Issue -->
+    <section id="tab-issue">
+      <div class="panel">
+        <h2>بيانات الطلب</h2>
+        <div class="grid">
+          <div style="grid-column:1/-1">
+            <label for="dev">كود الجهاز (الصقه كما أرسله العميل)</label>
+            <input type="text" id="dev" class="mono" autocomplete="off" spellcheck="false">
+            <div id="devInfo"></div>
+          </div>
+          <div>
+            <label for="nm">اسم صاحب الترخيص</label>
+            <input type="text" id="nm" autocomplete="off">
+          </div>
+          <div>
+            <label for="ph">رقم الواتساب (اختياري)</label>
+            <input type="text" id="ph" class="mono" placeholder="01xxxxxxxxx" autocomplete="off">
+          </div>
+          <div>
+            <label for="amt">المدة</label>
+            <div class="row" style="flex-wrap:nowrap">
+              <input type="number" id="amt" min="1" max="999" value="12" style="width:90px">
+              <select id="unit">
+                <option value="day">يوم</option>
+                <option value="week">أسبوع</option>
+                <option value="month" selected>شهر</option>
+                <option value="year">سنة</option>
+              </select>
+            </div>
+            <div class="chips" id="quick"></div>
+          </div>
+        </div>
+        <div id="preview" class="note info"></div>
+        <div id="formErr" class="note bad hidden"></div>
+        <div class="row" style="margin-top:14px"><button class="btn primary" id="issueBtn">إصدار الترخيص</button></div>
+      </div>
+      <div id="result"></div>
+    </section>
+
+    <!-- Clients -->
+    <section id="tab-clients" class="hidden">
+      <div class="stats" id="stats"></div>
+      <div class="panel">
+        <div class="row" style="margin-bottom:10px"><input type="search" id="q" placeholder="بحث بالاسم أو الكود أو الرقم" style="flex:1;min-width:200px"></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>الاسم</th><th>الجهاز</th><th>مرات التفعيل</th><th>إجمالي المدد</th><th>ينتهي في</th><th>الحالة</th><th></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table></div>
+        <div id="empty" class="hint hidden" style="padding:14px 4px">لا يوجد عملاء بعد. أصدر أول ترخيص من تبويب «إصدار ترخيص».</div>
+      </div>
+    </section>
+
+    <!-- Tools -->
+    <section id="tab-tools" class="hidden">
+      <div class="panel">
+        <h2>النسخة الاحتياطية</h2>
+        <p class="hint" style="margin-top:0">بيانات العملاء والمفتاح مخزنة داخل المتصفح فقط. لو اتمسح تاريخ المتصفح أو اتغير الجهاز تضيع. خذ نسخة بعد كل مجموعة تراخيص واحفظها في مكانين (فلاشة + تخزين آخر). المفتاح داخل النسخة مشفّر بكلمة السر.</p>
+        <div class="row">
+          <button class="btn primary" id="bkBtn">تنزيل نسخة احتياطية</button>
+          <button class="btn" id="restoreBtn">استعادة من نسخة</button>
+        </div>
+        <div id="bkInfo" class="hint" style="margin-top:8px"></div>
+      </div>
+      <div class="panel">
+        <h2>المفتاح العام (يوضع داخل برنامج الصيانة لاحقًا)</h2>
+        <p class="hint" style="margin-top:0">هذا المفتاح يتحقق من صحة التراخيص فقط، ولا يمكن استخدامه لإصدار تراخيص، فلا مشكلة في أن يكون ظاهرًا.</p>
+        <textarea id="pubKey" class="mono" readonly></textarea>
+        <div class="row" style="margin-top:8px"><button class="btn" id="copyPub">نسخ المفتاح العام</button></div>
+      </div>
+      <div class="panel">
+        <h2>فحص ترخيص</h2>
+        <p class="hint" style="margin-top:0">الصق أي ترخيص للتأكد من أنه أصلي ومعرفة بياناته.</p>
+        <textarea id="vLic" class="mono"></textarea>
+        <div class="row" style="margin-top:8px"><button class="btn" id="vBtn">فحص</button></div>
+        <div id="vOut"></div>
+      </div>
+    </section>
+  </div>
+
+  <dialog id="dlg"></dialog>
+  <input type="file" id="fileIn" accept=".json,application/json" class="hidden">
+  <div class="toast" id="toast" role="status"></div>
+</div>
+
+<script>
+"use strict";
+const KEY = "licenseTool.v1";
+const UNITS = {day:"يوم", week:"أسبوع", month:"شهر", year:"سنة"};
+const enc = new TextEncoder(), dec = new TextDecoder();
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------- encoding ---------- */
+const b64u = buf => { let s=""; new Uint8Array(buf).forEach(b => s += String.fromCharCode(b)); return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); };
+const unb64u = str => { str = str.replace(/-/g,"+").replace(/_/g,"/"); while (str.length % 4) str += "="; return Uint8Array.from(atob(str), c => c.charCodeAt(0)); };
+
+/* ---------- dates (local, YYYY-MM-DD) ---------- */
+const fmt = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const parseD = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); };
+const today = () => fmt(new Date());
+const daysBetween = (a,b) => Math.round((parseD(b) - parseD(a)) / 864e5);
+function addDur(startStr, n, unit){
+  const d = parseD(startStr);
+  if (unit === "day") d.setDate(d.getDate() + n);
+  else if (unit === "week") d.setDate(d.getDate() + 7*n);
+  else {
+    const months = unit === "year" ? 12*n : n, day = d.getDate();
+    d.setDate(1); d.setMonth(d.getMonth() + months);
+    const last = new Date(d.getFullYear(), d.getMonth()+1, 0).getDate();
+    d.setDate(Math.min(day, last));
+  }
+  return fmt(d);
+}
+
+/* ---------- crypto ---------- */
+async function deriveKey(pw, salt){
+  const km = await crypto.subtle.importKey("raw", enc.encode(pw), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({name:"PBKDF2", salt, iterations:250000, hash:"SHA-256"}, km, {name:"AES-GCM", length:256}, false, ["encrypt","decrypt"]);
+}
+let S = null;      // state
+let priv = null;   // unlocked private key (memory only)
+
+async function setupKeys(pw){
+  const kp = await crypto.subtle.generateKey({name:"ECDSA", namedCurve:"P-256"}, true, ["sign","verify"]);
+  const pub = await crypto.subtle.exportKey("jwk", kp.publicKey);
+  const prv = await crypto.subtle.exportKey("jwk", kp.privateKey);
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+  const key = await deriveKey(pw, salt);
+  const ct = await crypto.subtle.encrypt({name:"AES-GCM", iv}, key, enc.encode(JSON.stringify(prv)));
+  S = { v:1, pub:{kty:pub.kty, crv:pub.crv, x:pub.x, y:pub.y}, wrapped:{s:b64u(salt), i:b64u(iv), d:b64u(ct)}, clients:[], lastBackup:null, dirty:true };
+  priv = await crypto.subtle.importKey("jwk", prv, {name:"ECDSA", namedCurve:"P-256"}, false, ["sign"]);
+  save();
+}
+async function unlockKeys(pw){
+  const w = S.wrapped, key = await deriveKey(pw, unb64u(w.s));
+  const pt = await crypto.subtle.decrypt({name:"AES-GCM", iv:unb64u(w.i)}, key, unb64u(w.d));
+  priv = await crypto.subtle.importKey("jwk", JSON.parse(dec.decode(pt)), {name:"ECDSA", namedCurve:"P-256"}, false, ["sign"]);
+}
+async function signLicense(payload){
+  const p = b64u(enc.encode(JSON.stringify(payload)));
+  const sig = await crypto.subtle.sign({name:"ECDSA", hash:"SHA-256"}, priv, enc.encode(p));
+  return "LIC1." + p + "." + b64u(sig);
+}
+async function verifyLicense(lic){
+  const parts = lic.trim().split(".");
+  if (parts.length !== 3 || parts[0] !== "LIC1") throw new Error("صيغة الترخيص غير صحيحة");
+  const pk = await crypto.subtle.importKey("jwk", S.pub, {name:"ECDSA", namedCurve:"P-256"}, false, ["verify"]);
+  const ok = await crypto.subtle.verify({name:"ECDSA", hash:"SHA-256"}, pk, unb64u(parts[2]), enc.encode(parts[1]));
+  if (!ok) return { ok:false, payload:null };
+  return { ok:true, payload: JSON.parse(dec.decode(unb64u(parts[1]))) };
+}
+
+/* ---------- storage ---------- */
+function load(){ try { const r = localStorage.getItem(KEY); return r ? JSON.parse(r) : null; } catch(e){ return null; } }
+function save(){
+  S.dirty = true;
+  try { localStorage.setItem(KEY, JSON.stringify(S)); }
+  catch(e){ alert("تعذر الحفظ داخل المتصفح. نزّل نسخة احتياطية فورًا."); }
+  renderBanner();
+}
+
+/* ---------- helpers ---------- */
+const norm = s => s.replace(/\s+/g,"").toUpperCase();
+const uid = () => b64u(crypto.getRandomValues(new Uint8Array(8)));
+const findByDevice = code => S.clients.find(c => c.device === code);
+const lastAct = c => c.acts[c.acts.length-1];
+const lastExp = c => lastAct(c).exp;
+const totalDays = c => c.acts.reduce((t,a) => t + daysBetween(a.start, a.exp), 0);
+const totalMonthsLabel = c => { const m = totalDays(c)/30.44; return (Math.round(m*10)/10).toString().replace(/\.0$/,"") + " شهر"; };
+const durLabel = (n,u) => n + " " + UNITS[u];
+function statusOf(c){
+  const left = daysBetween(today(), lastExp(c));
+  if (left <= 0) return {cls:"bad", text:"منتهي", left};
+  if (left <= 30) return {cls:"warn", text:"ينتهي خلال " + left + " يوم", left};
+  return {cls:"ok", text:"فعّال", left};
+}
+function waNumber(p){
+  const d = p.replace(/\D/g,"");
+  if (/^01\d{9}$/.test(d)) return "2" + d;
+  if (/^00/.test(d)) return d.slice(2);
+  return d;
+}
+let toastT;
+function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove("show"),1800); }
+async function copy(text){
+  try { await navigator.clipboard.writeText(text); }
+  catch(e){ const ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); }
+  toast("تم النسخ");
+}
+
+/* ---------- gate (setup / unlock) ---------- */
+function showGate(mode){
+  $("#main").classList.add("hidden"); $("#gate").classList.remove("hidden");
+  $("#gateErr").classList.add("hidden"); $("#pw").value=""; $("#pw2").value="";
+  const setup = mode === "setup";
+  $("#pw2Box").classList.toggle("hidden", !setup);
+  $("#gateTitle").textContent = setup ? "إعداد الأداة لأول مرة" : "فتح الأداة";
+  $("#gateText").textContent = setup ? "اختر كلمة سر قوية. هي التي تحمي مفتاح إصدار التراخيص، ولا يمكن استرجاعها إن نُسيت." : "اكتب كلمة السر للمتابعة.";
+  $("#gateBtn").textContent = setup ? "إنشاء المفتاح والبدء" : "فتح";
+  $("#gateBtn").dataset.mode = mode;
+  $("#pw").focus();
+}
+function gateError(t){ const e=$("#gateErr"); e.textContent=t; e.classList.remove("hidden"); }
+async function gateSubmit(){
+  const mode = $("#gateBtn").dataset.mode, pw = $("#pw").value;
+  if (pw.length < 6) return gateError("كلمة السر لازم تكون 6 أحرف على الأقل.");
+  $("#gateBtn").disabled = true;
+  try {
+    if (mode === "setup"){
+      if (pw !== $("#pw2").value) return gateError("كلمتا السر غير متطابقتين.");
+      await setupKeys(pw);
+    } else {
+      try { await unlockKeys(pw); } catch(e){ return gateError("كلمة السر غير صحيحة."); }
+    }
+    enterApp();
+  } finally { $("#gateBtn").disabled = false; }
+}
+function enterApp(){
+  $("#gate").classList.add("hidden"); $("#main").classList.remove("hidden");
+  $("#pubKey").value = JSON.stringify(S.pub);
+  renderAll(); updatePreview();
+}
+function lockNow(){ priv = null; showGate("unlock"); }
+
+/* ---------- tabs ---------- */
+function setTab(name){
+  document.querySelectorAll("nav.tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === name));
+  ["issue","clients","tools"].forEach(t => $("#tab-"+t).classList.toggle("hidden", t !== name));
+  if (name === "clients") renderClients();
+  if (name === "tools") renderTools();
+}
+
+/* ---------- issue form: smart device recognition ---------- */
+let autoName = "";
+function currentCalc(){
+  const code = norm($("#dev").value);
+  const n = parseInt($("#amt").value, 10), unit = $("#unit").value;
+  const c = code ? findByDevice(code) : null;
+  let start = today(), extend = false;
+  if (c && lastExp(c) > start){ start = lastExp(c); extend = true; }
+  const exp = (n > 0) ? addDur(start, n, unit) : null;
+  return {code, n, unit, c, start, extend, exp};
+}
+function updatePreview(){
+  const {code, n, unit, c, start, extend, exp} = currentCalc();
+  const info = $("#devInfo");
+  if (!code){ info.innerHTML = ""; }
+  else if (c){
+    const st = statusOf(c);
+    info.innerHTML = '<div class="note ' + (st.cls==="bad"?"warn":"ok") + '"><b>جهاز معروف:</b> ' + esc(c.name) + ' — فُعّل ' + c.acts.length + ' مرة، ' +
+      (st.cls==="bad" ? 'انتهى ترخيصه في ' + lastExp(c) : 'ينتهي في ' + lastExp(c)) + '. هذا <b>تجديد</b>.</div>';
+    if (!$("#nm").value.trim() || $("#nm").value === autoName){ $("#nm").value = c.name; autoName = c.name; }
+    if (!$("#ph").value.trim() && c.phone) $("#ph").value = c.phone;
+  } else {
+    info.innerHTML = '<div class="note info"><b>جهاز جديد</b> — لم يُفعَّل من قبل.</div>';
+  }
+  const name = $("#nm").value.trim();
+  const others = name ? S.clients.filter(x => x.name === name && x.device !== code).length : 0;
+  let html;
+  if (!exp) html = "اكتب مدة صحيحة.";
+  else html = 'المدة: <b>' + durLabel(n, unit) + '</b> — تبدأ من ' + start + (extend ? ' (بعد نهاية الاشتراك الحالي)' : '') + ' وتنتهي يوم <b>' + exp + '</b>.';
+  if (others) html += '<br>تنبيه: «' + esc(name) + '» لديه ' + others + ' جهاز آخر مسجل.';
+  $("#preview").innerHTML = html;
+}
+function formError(t){ const e=$("#formErr"); if(t){ e.textContent=t; e.classList.remove("hidden"); } else e.classList.add("hidden"); }
+
+async function issue(){
+  formError("");
+  const {code, n, unit, c, start, exp} = currentCalc();
+  const name = $("#nm").value.trim(), phone = $("#ph").value.trim();
+  if (code.length < 6) return formError("الصق كود الجهاز كاملًا.");
+  if (!name) return formError("اكتب اسم صاحب الترخيص.");
+  if (!(n > 0) || !exp) return formError("اكتب مدة صحيحة.");
+  let client = c;
+  if (!client){ client = {id:uid(), device:code, name, phone, acts:[]}; S.clients.push(client); }
+  else { client.name = name; client.phone = phone; }
+  const seq = client.acts.length + 1;
+  const lic = await signLicense({v:1, d:code, n:name, i:today(), e:exp, k:seq});
+  client.acts.push({date:today(), start, exp, n, unit, seq, kind: seq === 1 ? "جديد" : "تجديد", lic});
+  save(); renderAll();
+  showResult(client, lastAct(client));
+  autoName = "";
+  updatePreview();
+}
+function waMessage(client, act){
+  return "أهلًا " + client.name + "\nتم تفعيل برنامج الصيانة لمدة " + durLabel(act.n, act.unit) + " (ينتهي يوم " + act.exp + ").\nكود التفعيل:\n" + act.lic;
+}
+function showResult(client, act){
+  const wa = client.phone ? '<a class="btn" target="_blank" rel="noopener" href="https://wa.me/' + waNumber(client.phone) + '?text=' + encodeURIComponent(waMessage(client, act)) + '">إرسال عبر واتساب</a>' : "";
+  $("#result").innerHTML =
+    '<div class="tag"><div class="who">' + esc(client.name) + '</div>' +
+    '<div class="meta">' + act.kind + ' رقم ' + act.seq + ' — ' + durLabel(act.n, act.unit) + ' — ينتهي يوم ' + act.exp + '</div>' +
+    '<div class="code mono" id="licCode">' + esc(act.lic) + '</div>' +
+    '<div class="row" style="margin-top:10px"><button class="btn primary" id="cpLic">نسخ كود التفعيل</button>' + wa + '</div></div>';
+  $("#cpLic").onclick = () => copy(act.lic);
+  $("#result").scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+
+/* ---------- clients ---------- */
+function renderClients(){
+  const list = S.clients.slice();
+  const q = $("#q").value.trim().toLowerCase();
+  const filtered = list.filter(c => !q || (c.name + " " + c.device + " " + (c.phone||"")).toLowerCase().includes(q))
+                       .sort((a,b) => daysBetween(today(), lastExp(a)) - daysBetween(today(), lastExp(b)));
+  let a=0, w=0, b=0;
+  list.forEach(c => { const s = statusOf(c).cls; if (s==="ok") a++; else if (s==="warn") w++; else b++; });
+  $("#stats").innerHTML =
+    '<div class="stat"><b>' + list.length + '</b><span>إجمالي العملاء</span></div>' +
+    '<div class="stat ok"><b>' + a + '</b><span>فعّال</span></div>' +
+    '<div class="stat warn"><b>' + w + '</b><span>ينتهي خلال 30 يوم</span></div>' +
+    '<div class="stat bad"><b>' + b + '</b><span>منتهي</span></div>';
+  $("#empty").classList.toggle("hidden", list.length > 0);
+  $("#rows").innerHTML = filtered.map(c => {
+    const st = statusOf(c);
+    return '<tr><td><b>' + esc(c.name) + '</b></td><td class="mono">' + esc(c.device.slice(0,10)) + (c.device.length>10?"…":"") + '</td>' +
+      '<td><span class="count">' + c.acts.length + '</span></td><td>' + totalMonthsLabel(c) + '</td><td>' + lastExp(c) + '</td>' +
+      '<td><span class="badge ' + st.cls + '">' + st.text + '</span></td>' +
+      '<td><div class="row" style="flex-wrap:nowrap"><button class="btn sm primary" data-renew="' + c.id + '">تجديد</button><button class="btn sm" data-open="' + c.id + '">تفاصيل</button></div></td></tr>';
+  }).join("");
+  $("#cCount").textContent = list.length;
+}
+function renewClient(id){
+  const c = S.clients.find(x => x.id === id); if (!c) return;
+  $("#dev").value = c.device; $("#nm").value = c.name; autoName = c.name; $("#ph").value = c.phone || "";
+  const la = lastAct(c); $("#amt").value = la.n; $("#unit").value = la.unit;
+  $("#result").innerHTML = "";
+  setTab("issue"); updatePreview();
+}
+function openClient(id){
+  const c = S.clients.find(x => x.id === id); if (!c) return;
+  const d = $("#dlg");
+  d.innerHTML =
+    '<h2 style="margin-top:0">' + esc(c.name) + '</h2>' +
+    '<div class="hint mono" style="margin-bottom:10px;word-break:break-all">' + esc(c.device) + '</div>' +
+    '<div class="grid" style="margin-bottom:12px"><div><label for="eName">الاسم</label><input type="text" id="eName" value="' + esc(c.name) + '"></div>' +
+    '<div><label for="ePhone">الواتساب</label><input type="text" id="ePhone" class="mono" value="' + esc(c.phone||"") + '"></div></div>' +
+    '<div class="table-wrap"><table><thead><tr><th>#</th><th>النوع</th><th>التاريخ</th><th>المدة</th><th>ينتهي</th><th></th></tr></thead><tbody>' +
+    c.acts.slice().reverse().map((a,i) => '<tr><td>' + a.seq + '</td><td>' + a.kind + '</td><td>' + a.date + '</td><td>' + durLabel(a.n,a.unit) + '</td><td>' + a.exp + '</td><td><button class="btn sm" data-cp="' + (c.acts.length-1-i) + '">نسخ الكود</button></td></tr>').join("") +
+    '</tbody></table></div>' +
+    '<div class="row" style="margin-top:14px;justify-content:space-between"><div class="row"><button class="btn primary" id="eSave">حفظ البيانات</button><button class="btn" id="eClose">إغلاق</button></div><button class="btn danger" id="eDel">حذف العميل</button></div>';
+  d.querySelectorAll("[data-cp]").forEach(b => b.onclick = () => copy(c.acts[+b.dataset.cp].lic));
+  $("#eClose").onclick = () => d.close();
+  $("#eSave").onclick = () => { const n=$("#eName").value.trim(); if(!n) return; c.name=n; c.phone=$("#ePhone").value.trim(); save(); renderAll(); d.close(); toast("تم الحفظ"); };
+  $("#eDel").onclick = () => { if (confirm("حذف «" + c.name + "» وكل سجل تفعيلاته؟ لن يتأثر البرنامج عند العميل، لكن السجل سيضيع.")){ S.clients = S.clients.filter(x => x.id !== c.id); save(); renderAll(); d.close(); } };
+  d.showModal();
+}
+
+/* ---------- tools ---------- */
+function renderTools(){
+  $("#bkInfo").textContent = S.lastBackup ? "آخر نسخة احتياطية: " + new Date(S.lastBackup).toLocaleString("ar-EG") : "لم تؤخذ أي نسخة احتياطية بعد.";
+}
+function backupNow(){
+  const blob = new Blob([JSON.stringify({...S, dirty:false}, null, 1)], {type:"application/json"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+  a.download = "licenses-backup-" + today() + ".json"; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  S.lastBackup = Date.now(); S.dirty = false;
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){}
+  renderBanner(); renderTools(); toast("تم تنزيل النسخة");
+}
+function renderBanner(){
+  const el = $("#bkBanner");
+  if (!S || !S.dirty){ el.classList.add("hidden"); return; }
+  el.classList.remove("hidden");
+  $("#bkText").textContent = S.lastBackup ? "في تغييرات جديدة بعد آخر نسخة احتياطية." : "لم تأخذ نسخة احتياطية بعد. لو اتمسح المتصفح هتضيع البيانات والمفتاح.";
+}
+function restoreFrom(file){
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const d = JSON.parse(r.result);
+      if (!d || !d.pub || !d.wrapped || !Array.isArray(d.clients)) throw 0;
+      if (S && S.clients.length && !confirm("سيتم استبدال البيانات الحالية بالنسخة المختارة. متابعة؟")) return;
+      S = d; S.dirty = false; priv = null;
+      try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){}
+      showGate("unlock"); toast("تمت الاستعادة، اكتب كلمة سر تلك النسخة");
+    } catch(e){ alert("الملف ليس نسخة احتياطية صالحة."); }
+  };
+  r.readAsText(file);
+}
+async function verifyBox(){
+  const out = $("#vOut");
+  try {
+    const {ok, payload} = await verifyLicense($("#vLic").value);
+    out.innerHTML = ok
+      ? '<div class="note ok"><b>ترخيص أصلي.</b> صاحبه: ' + esc(payload.n) + ' — ينتهي يوم ' + esc(payload.e) + ' — صدر ' + esc(payload.i) + ' — تفعيل رقم ' + esc(payload.k) + '<br>الجهاز: <span class="mono">' + esc(payload.d) + '</span></div>'
+      : '<div class="note bad"><b>التوقيع غير صحيح.</b> الترخيص معدّل أو صادر من مفتاح آخر.</div>';
+  } catch(e){ out.innerHTML = '<div class="note bad">' + esc(e.message || "تعذر قراءة الترخيص") + '</div>'; }
+}
+
+/* ---------- render ---------- */
+function renderAll(){ renderClients(); renderBanner(); renderTools(); $("#cCount").textContent = S.clients.length; }
+
+/* ---------- init ---------- */
+function init(){
+  if (!window.crypto || !crypto.subtle){
+    document.body.innerHTML = '<div class="wrap"><div class="note bad">المتصفح لا يدعم التشفير المطلوب. افتح الملف بمتصفح حديث (Chrome أو Edge أو Firefox).</div></div>';
+    return;
+  }
+  $("#quick").innerHTML = [["يوم",1,"day"],["أسبوع",1,"week"],["شهر",1,"month"],["3 شهور",3,"month"],["6 شهور",6,"month"],["سنة",1,"year"]]
+    .map(q => '<button type="button" class="chip-btn" data-n="' + q[1] + '" data-u="' + q[2] + '">' + q[0] + '</button>').join("");
+  $("#quick").onclick = e => { const b=e.target.closest("[data-n]"); if(!b) return; $("#amt").value=b.dataset.n; $("#unit").value=b.dataset.u; updatePreview(); };
+  ["dev","nm","amt","unit"].forEach(id => $("#"+id).addEventListener("input", updatePreview));
+  $("#issueBtn").onclick = issue;
+  $("#gateBtn").onclick = gateSubmit;
+  ["pw","pw2"].forEach(id => $("#"+id).addEventListener("keydown", e => { if (e.key==="Enter") gateSubmit(); }));
+  $("#lockBtn").onclick = lockNow;
+  document.querySelectorAll("nav.tabs button").forEach(b => b.onclick = () => setTab(b.dataset.tab));
+  $("#q").addEventListener("input", renderClients);
+  $("#rows").onclick = e => {
+    const r = e.target.closest("[data-renew]"), o = e.target.closest("[data-open]");
+    if (r) renewClient(r.dataset.renew); else if (o) openClient(o.dataset.open);
+  };
+  $("#bkBtn").onclick = backupNow; $("#bkNow").onclick = backupNow;
+  $("#restoreBtn").onclick = $("#restoreLink").onclick = () => $("#fileIn").click();
+  $("#fileIn").onchange = e => { if (e.target.files[0]) restoreFrom(e.target.files[0]); e.target.value = ""; };
+  $("#copyPub").onclick = () => copy($("#pubKey").value);
+  $("#vBtn").onclick = verifyBox;
+  window.addEventListener("beforeunload", e => { if (S && S.dirty && S.clients.length){ e.preventDefault(); e.returnValue = ""; } });
+
+  S = load();
+  showGate(S && S.wrapped ? "unlock" : "setup");
+}
+init();
+</script>
+</body>
+</html>
