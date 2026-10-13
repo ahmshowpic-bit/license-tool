@@ -120,7 +120,7 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
   <!-- Main app -->
   <div id="main" class="hidden">
     <header class="top">
-      <h1>أداة التراخيص <small>تعمل بدون إنترنت، والبيانات محفوظة في هذا المتصفح</small></h1>
+      <h1>أداة التراخيص <small>تعمل بدون إنترنت، والبيانات محفوظة على هذا الجهاز</small></h1>
       <button class="btn sm" id="lockBtn">قفل الأداة</button>
     </header>
     <div id="bkBanner" class="banner hidden"><span id="bkText"></span><button class="btn sm" id="bkNow">حفظ نسخة احتياطية الآن</button></div>
@@ -187,12 +187,13 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
     <section id="tab-tools" class="hidden">
       <div class="panel">
         <h2>النسخة الاحتياطية</h2>
-        <p class="hint" style="margin-top:0">بيانات العملاء والمفتاح مخزنة داخل المتصفح فقط. لو اتمسح تاريخ المتصفح أو اتغير الجهاز تضيع. خذ نسخة بعد كل مجموعة تراخيص واحفظها في مكانين (فلاشة + تخزين آخر). المفتاح داخل النسخة مشفّر بكلمة السر.</p>
+        <p class="hint" style="margin-top:0">البيانات تُحفظ تلقائيًا على هذا الجهاز، ومعها نسخ تلقائية دورية. لكن لو الجهاز نفسه ضاع أو اتعمله فورمات تضيع كلها، فخذ نسخة يدوية بعد كل مجموعة تراخيص واحفظها خارج الجهاز (فلاشة + تخزين آخر). المفتاح داخل النسخة مشفّر بكلمة السر.</p>
         <div class="row">
           <button class="btn primary" id="bkBtn">تنزيل نسخة احتياطية</button>
           <button class="btn" id="restoreBtn">استعادة من نسخة</button>
         </div>
         <div id="bkInfo" class="hint" style="margin-top:8px"></div>
+        <div id="storeBox" class="hidden" style="margin-top:12px"></div>
       </div>
       <div class="panel">
         <h2>المفتاح العام (يوضع داخل برنامج الصيانة لاحقًا)</h2>
@@ -284,11 +285,32 @@ async function verifyLicense(lic){
 }
 
 /* ---------- storage ---------- */
-function load(){ try { const r = localStorage.getItem(KEY); return r ? JSON.parse(r) : null; } catch(e){ return null; } }
+const NATIVE = !!window.nativeStore;
+function load(){
+  try {
+    if (NATIVE){
+      const raw = nativeStore.load();
+      if (raw){
+        try { return JSON.parse(raw); }
+        catch(e){ alert("ملف البيانات تالف. افتح مجلد البيانات ثم مجلد backups واستعد آخر نسخة."); return null; }
+      }
+      const old = localStorage.getItem(KEY);          // ترحيل بيانات النسخة القديمة (إن وجدت)
+      if (old){ const d = JSON.parse(old); nativeStore.save(old); return d; }
+      return null;
+    }
+    const r = localStorage.getItem(KEY); return r ? JSON.parse(r) : null;
+  } catch(e){ return null; }
+}
+function persist(){
+  try {
+    const j = JSON.stringify(S);
+    if (NATIVE) return nativeStore.save(j) === true;
+    localStorage.setItem(KEY, j); return true;
+  } catch(e){ return false; }
+}
 function save(){
   S.dirty = true;
-  try { localStorage.setItem(KEY, JSON.stringify(S)); }
-  catch(e){ alert("تعذر الحفظ داخل المتصفح. نزّل نسخة احتياطية فورًا."); }
+  if (!persist()) alert("تعذر حفظ البيانات على الجهاز. نزّل نسخة احتياطية فورًا.");
   renderBanner();
 }
 
@@ -480,6 +502,12 @@ function openClient(id){
 
 /* ---------- tools ---------- */
 function renderTools(){
+  if (NATIVE){
+    const i = nativeStore.info();
+    $("#storeBox").classList.remove("hidden");
+    $("#storeBox").innerHTML = '<div class="note info">مكان حفظ البيانات:<br><span class="mono" style="word-break:break-all">' + esc(i.dir) + '</span><br>النسخ التلقائية في المجلد الفرعي <span class="mono">backups</span>.</div><div class="row" style="margin-top:8px"><button class="btn" id="openDir">فتح مجلد البيانات</button></div>';
+    $("#openDir").onclick = () => nativeStore.openFolder();
+  }
   $("#bkInfo").textContent = S.lastBackup ? "آخر نسخة احتياطية: " + new Date(S.lastBackup).toLocaleString("ar-EG") : "لم تؤخذ أي نسخة احتياطية بعد.";
 }
 function backupNow(){
@@ -487,15 +515,14 @@ function backupNow(){
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
   a.download = "licenses-backup-" + today() + ".json"; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-  S.lastBackup = Date.now(); S.dirty = false;
-  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){}
+  S.lastBackup = Date.now(); S.dirty = false; persist();
   renderBanner(); renderTools(); toast("تم تنزيل النسخة");
 }
 function renderBanner(){
   const el = $("#bkBanner");
   if (!S || !S.dirty){ el.classList.add("hidden"); return; }
   el.classList.remove("hidden");
-  $("#bkText").textContent = S.lastBackup ? "في تغييرات جديدة بعد آخر نسخة احتياطية." : "لم تأخذ نسخة احتياطية بعد. لو اتمسح المتصفح هتضيع البيانات والمفتاح.";
+  $("#bkText").textContent = S.lastBackup ? "في تغييرات جديدة بعد آخر نسخة احتياطية." : "لم تأخذ نسخة احتياطية خارج الجهاز بعد. لو الجهاز ضاع أو اتعمله فورمات هتضيع البيانات والمفتاح.";
 }
 function restoreFrom(file){
   const r = new FileReader();
@@ -504,8 +531,7 @@ function restoreFrom(file){
       const d = JSON.parse(r.result);
       if (!d || !d.pub || !d.wrapped || !Array.isArray(d.clients)) throw 0;
       if (S && S.clients.length && !confirm("سيتم استبدال البيانات الحالية بالنسخة المختارة. متابعة؟")) return;
-      S = d; S.dirty = false; priv = null;
-      try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){}
+      S = d; S.dirty = false; priv = null; persist();
       showGate("unlock"); toast("تمت الاستعادة، اكتب كلمة سر تلك النسخة");
     } catch(e){ alert("الملف ليس نسخة احتياطية صالحة."); }
   };
@@ -549,7 +575,7 @@ function init(){
   $("#fileIn").onchange = e => { if (e.target.files[0]) restoreFrom(e.target.files[0]); e.target.value = ""; };
   $("#copyPub").onclick = () => copy($("#pubKey").value);
   $("#vBtn").onclick = verifyBox;
-  window.addEventListener("beforeunload", e => { if (S && S.dirty && S.clients.length){ e.preventDefault(); e.returnValue = ""; } });
+  if (!NATIVE) window.addEventListener("beforeunload", e => { if (S && S.dirty && S.clients.length){ e.preventDefault(); e.returnValue = ""; } });
 
   S = load();
   showGate(S && S.wrapped ? "unlock" : "setup");
