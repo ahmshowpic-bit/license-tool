@@ -29,10 +29,18 @@ ipcMain.on("store:save", (e, json) => {
   if (!trusted(e)) { e.returnValue = false; return; }
   try {
     if (typeof json !== "string") throw new Error("bad");
-    JSON.parse(json);
+    // Fail-closed: only the checksum-wrapped data format may be written.
+    // A bare state object (which could carry an unwrapped key) is refused,
+    // and a refused save leaves data.json and backups/ exactly as they were.
+    const parsed = JSON.parse(json);
+    if (!parsed || parsed.format !== "license-tool-data" || parsed.version !== 2 ||
+        typeof parsed.checksum !== "string" || !/^[0-9a-f]{64}$/.test(parsed.checksum) ||
+        !parsed.data || typeof parsed.data !== "object") throw new Error("bad-format");
     snapshot();
     const tmp = dataFile() + ".tmp";
-    fs.writeFileSync(tmp, json, "utf8");
+    const fd = fs.openSync(tmp, "w", 0o600);
+    try { fs.writeSync(fd, json, "utf8"); fs.fsyncSync(fd); }
+    finally { fs.closeSync(fd); }
     fs.renameSync(tmp, dataFile());
     e.returnValue = true;
   } catch (err) { e.returnValue = false; }

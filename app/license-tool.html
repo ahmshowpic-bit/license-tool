@@ -27,49 +27,76 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",system-ui,sans-serif;font-size:16px;line-height:1.6;min-height:100vh}
+body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",system-ui,sans-serif;font-size:16px;line-height:1.7;min-height:100vh}
 .mono{font-family:Consolas,"Courier New",monospace;direction:ltr;unicode-bidi:plaintext}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--teal);outline-offset:2px}
-.wrap{max-width:1000px;margin:0 auto;padding:16px}
-header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0 14px}
-header.top h1{font-size:20px;margin:0;font-weight:700}
-header.top small{color:var(--muted);display:block;font-weight:400;font-size:13px}
-nav.tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin-bottom:18px;overflow-x:auto}
-nav.tabs button{background:none;border:0;padding:10px 16px;cursor:pointer;color:var(--muted);font-weight:600;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 24px 48px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px 0 22px}
+header.top h1{font-size:24px;margin:0;font-weight:700;letter-spacing:-.01em}
+header.top small{color:var(--muted);display:block;font-weight:400;font-size:14px;margin-top:2px}
+nav.tabs{display:flex;gap:6px;border-bottom:2px solid var(--line);margin-bottom:26px;overflow-x:auto}
+nav.tabs button{background:none;border:0;padding:12px 18px;cursor:pointer;color:var(--muted);font-weight:600;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap}
 nav.tabs button[aria-selected="true"]{color:var(--teal);border-bottom-color:var(--teal)}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px}
-.panel+.panel{margin-top:16px}
-h2{font-size:17px;margin:0 0 12px}
-label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
-input[type=text],input[type=password],input[type=number],input[type=search],select,textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:7px;background:var(--bg);}
-textarea{resize:vertical;min-height:90px}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.btn{border:1px solid var(--line);background:var(--surface);border-radius:7px;padding:8px 14px;cursor:pointer;font-weight:600}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:0 1px 3px rgba(21,34,43,.06)}
+.panel+.panel{margin-top:22px}
+h2{font-size:18px;margin:0 0 18px}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+input[type=text],input[type=password],input[type=number],input[type=search],select,textarea{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+input:disabled,select:disabled{opacity:.45}
+textarea{resize:vertical;min-height:96px}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 18px;cursor:pointer;font-weight:600;text-decoration:none;display:inline-block}
 .btn:hover{background:var(--bg)}
 .btn.primary{background:var(--teal);color:var(--teal-ink);border-color:var(--teal)}
 .btn.primary:hover{filter:brightness(1.08)}
 .btn.danger{color:var(--red);border-color:var(--red)}
-.btn.sm{padding:4px 10px;font-size:14px}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.chip-btn{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:3px 12px;font-size:14px;cursor:pointer}
+.btn.sm{padding:5px 12px;font-size:14px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chip-btn{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:4px 14px;font-size:14px;cursor:pointer}
 .chip-btn:hover{border-color:var(--teal);color:var(--teal)}
-.hint{color:var(--muted);font-size:13px;margin-top:4px}
-.note{border-radius:8px;padding:10px 12px;margin-top:12px;font-size:15px}
+.hint{color:var(--muted);font-size:13.5px;margin-top:6px;line-height:1.7}
+.note{border-radius:12px;padding:14px 16px;margin-top:14px;font-size:15px;line-height:1.75}
+/* Plan selector: two large, clearly separated choices */
+.plan-seg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.plan-seg label{margin:0;cursor:pointer}
+.plan-seg input{position:absolute;opacity:0;pointer-events:none}
+.plan-seg .plan-card{display:block;border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--bg);transition:border-color .15s,background .15s}
+.plan-seg .plan-card b{display:block;font-size:16px;margin-bottom:2px}
+.plan-seg .plan-card span{color:var(--muted);font-size:13.5px;font-weight:400;line-height:1.65;display:block}
+.plan-seg input:checked+.plan-card{border-color:var(--teal);background:var(--teal-soft)}
+.plan-seg input:focus-visible+.plan-card{outline:3px solid var(--teal);outline-offset:2px}
+@media (max-width:560px){.plan-seg{grid-template-columns:1fr}.panel{padding:20px}.wrap{padding:18px 14px 36px}}
+/* Feature toggles: each licence feature is clearly open (مفتوحة) or locked (مقفولة) */
+.feat-row{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(205px,1fr))}
+.feat{display:flex;align-items:center;gap:9px;justify-content:space-between;border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;background:var(--bg);cursor:pointer;font-weight:600;margin:0;position:relative}
+.feat input{position:absolute;opacity:0;pointer-events:none}
+.feat .switch{flex:none;width:46px;height:26px;border-radius:99px;background:var(--line);position:relative;transition:background .15s}
+.feat .switch::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--surface);box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .15s}
+.feat:has(input:checked){border-color:var(--teal);background:var(--teal-soft)}
+.feat:has(input:checked) .switch{background:var(--teal)}
+.feat:has(input:checked) .switch::after{transform:translateX(20px)}
+.feat:has(input:focus-visible){outline:3px solid var(--teal);outline-offset:2px}
+.feat .feat-name{flex:1}
+.feat .feat-state{font-size:13px;font-weight:700;color:var(--red)}
+.feat:has(input:checked) .feat-state{color:var(--green)}
+@media (prefers-reduced-motion:reduce){.feat .switch,.feat .switch::after{transition:none}}
+.dp-row{border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px;background:var(--bg)}
 .note.info{background:var(--teal-soft)}
 .note.warn{background:var(--brass-soft)}
 .note.bad{background:var(--red-soft)}
 .note.ok{background:var(--green-soft)}
 .note b{font-weight:700}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
-.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
-.stat b{font-size:26px;display:block;line-height:1.2}
-.stat span{color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:22px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:0 1px 3px rgba(21,34,43,.06)}
+.stat b{font-size:28px;display:block;line-height:1.25}
+.stat span{color:var(--muted);font-size:13.5px}
 .stat.warn b{color:var(--brass)} .stat.bad b{color:var(--red)} .stat.ok b{color:var(--green)}
 .table-wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{text-align:right;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th,td{text-align:right;padding:13px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
 th{font-size:13px;color:var(--muted);font-weight:600}
 .badge{display:inline-block;padding:1px 10px;border-radius:99px;font-size:13px;font-weight:700}
 .badge.ok{background:var(--green-soft);color:var(--green)}
@@ -79,7 +106,7 @@ th{font-size:13px;color:var(--muted);font-weight:600}
 .banner{background:var(--brass-soft);color:var(--brass);border-radius:8px;padding:8px 12px;margin-bottom:14px;font-size:14px;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
 
 /* The license tag: the one memorable element */
-.tag{position:relative;background:var(--tag);border:2px dashed var(--tag-line);border-radius:6px;padding:18px 18px 14px 18px;margin-top:16px}
+.tag{position:relative;background:var(--tag);border:2px dashed var(--tag-line);border-radius:14px;padding:26px 28px 22px;margin-top:22px}
 .tag::before,.tag::after{content:"";position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:var(--surface);border:2px dashed var(--tag-line);transform:translateY(-50%)}
 .tag::before{right:-9px}.tag::after{left:-9px}
 .tag .who{font-size:18px;font-weight:700}
@@ -103,8 +130,10 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
     <div class="panel">
       <h1 id="gateTitle" style="font-size:20px;margin:0 0 6px"></h1>
       <p id="gateText" class="hint" style="margin:0 0 14px"></p>
-      <label for="pw">كلمة السر</label>
-      <input type="password" id="pw" autocomplete="off">
+      <div id="pwBox">
+        <label for="pw">كلمة السر</label>
+        <input type="password" id="pw" autocomplete="off">
+      </div>
       <div id="pw2Box" class="hidden" style="margin-top:10px">
         <label for="pw2">أعد كتابة كلمة السر</label>
         <input type="password" id="pw2" autocomplete="off">
@@ -120,7 +149,7 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
   <!-- Main app -->
   <div id="main" class="hidden">
     <header class="top">
-      <h1>أداة التراخيص <small>تعمل بدون إنترنت، والبيانات محفوظة على هذا الجهاز</small></h1>
+      <h1>أداة التراخيص <small>تعمل دون اتصال بالإنترنت، والبيانات محفوظة على هذا الجهاز</small></h1>
       <button class="btn sm" id="lockBtn">قفل الأداة</button>
     </header>
     <div id="bkBanner" class="banner hidden"><span id="bkText"></span><button class="btn sm" id="bkNow">حفظ نسخة احتياطية الآن</button></div>
@@ -149,7 +178,21 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
             <label for="ph">رقم الواتساب (اختياري)</label>
             <input type="text" id="ph" class="mono" placeholder="01xxxxxxxxx" autocomplete="off">
           </div>
-          <div>
+          <div style="grid-column:1/-1">
+            <label for="preset">خطة افتراضية (اختيارية)</label>
+            <select id="preset"><option value="">إعداد يدوي</option></select>
+            <div class="hint">اختيار خطة افتراضية يملأ المدة والمزايا، ويمكن تعديلهما بعد ذلك. تُحرَّر الخطط الافتراضية من تبويب «المفتاح والنسخ الاحتياطي».</div>
+          </div>
+          <div style="grid-column:1/-1">
+            <label>خطة الترخيص</label>
+            <div class="plan-seg" role="radiogroup" aria-label="خطة الترخيص">
+              <label><input type="radio" name="plan" value="term" checked>
+                <span class="plan-card"><b>اشتراك محدد المدة</b><span>ينتهي الترخيص في تاريخ محدد، ويُجدَّد باشتراك جديد.</span></span></label>
+              <label><input type="radio" name="plan" value="lifetime">
+                <span class="plan-card"><b>مدى الحياة</b><span>لا ينتهي الترخيص، وهو مرتبط بعتاد جهاز واحد فقط. تغيير العتاد يُبطل الترخيص ويستلزم اشتراكًا جديدًا.</span></span></label>
+            </div>
+          </div>
+          <div id="durBox">
             <label for="amt">المدة</label>
             <div class="row" style="flex-wrap:nowrap">
               <input type="number" id="amt" min="1" max="999" value="12" style="width:90px">
@@ -162,7 +205,35 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
             </div>
             <div class="chips" id="quick"></div>
           </div>
+          <div>
+            <label for="hw">بصمة العتاد (اختيارية)</label>
+            <input type="text" id="hw" class="mono" autocomplete="off" spellcheck="false">
+            <div class="hint">انسخها من معلومات كود جهاز العميل إن توفرت، لربط الترخيص بعتاد هذا الجهاز تحديدًا.</div>
+          </div>
+          <div style="grid-column:1/-1">
+            <label>مزايا هذا الترخيص: مفتوحة أو مقفولة</label>
+            <div class="feat-row" id="featRow">
+              <label class="feat"><input type="checkbox" data-feat="sync" checked><span class="switch" aria-hidden="true"></span><span class="feat-name">المزامنة</span><span class="feat-state">مفتوحة</span></label>
+              <label class="feat"><input type="checkbox" data-feat="reports" checked><span class="switch" aria-hidden="true"></span><span class="feat-name">التقارير</span><span class="feat-state">مفتوحة</span></label>
+              <label class="feat"><input type="checkbox" data-feat="shortages" checked><span class="switch" aria-hidden="true"></span><span class="feat-name">النواقص</span><span class="feat-state">مفتوحة</span></label>
+              <label class="feat"><input type="checkbox" data-feat="inventory" checked><span class="switch" aria-hidden="true"></span><span class="feat-name">المخزون</span><span class="feat-state">مفتوحة</span></label>
+              <label class="feat"><input type="checkbox" data-feat="customers" checked><span class="switch" aria-hidden="true"></span><span class="feat-name">العملاء</span><span class="feat-state">مفتوحة</span></label>
+              <label class="feat"><input type="checkbox" data-feat="suppliers" checked><span class="switch" aria-hidden="true"></span><span class="feat-name">الموردون</span><span class="feat-state">مفتوحة</span></label>
+              <label class="feat"><input type="checkbox" data-feat="repairs" checked><span class="switch" aria-hidden="true"></span><span class="feat-name">الصيانة</span><span class="feat-state">مفتوحة</span></label>
+              <label class="feat"><input type="checkbox" data-feat="treasury" checked><span class="switch" aria-hidden="true"></span><span class="feat-name">الخزينة</span><span class="feat-state">مفتوحة</span></label>
+              <label class="feat"><input type="checkbox" data-feat="backup" checked><span class="switch" aria-hidden="true"></span><span class="feat-name">النسخ الاحتياطي</span><span class="feat-state">مفتوحة</span></label>
+              <label class="feat"><input type="checkbox" data-feat="whatsapp" checked><span class="switch" aria-hidden="true"></span><span class="feat-name">واتساب</span><span class="feat-state">مفتوحة</span></label>
+              <label class="feat"><input type="checkbox" data-feat="export" checked><span class="switch" aria-hidden="true"></span><span class="feat-name">التصدير</span><span class="feat-state">مفتوحة</span></label>
+            </div>
+            <div class="row" style="margin-top:10px">
+              <button type="button" class="btn sm" id="featAll">فتح كل المزايا</button>
+              <button type="button" class="btn sm" id="featNone">قفل كل المزايا</button>
+              <span class="hint" id="featCount" style="margin-top:0"></span>
+            </div>
+            <div class="hint">لكل عميل مزاياه عند التفعيل: الميزة المقفولة لن تعمل لديه في هذا الترخيص، ويمكن تغييرها عند التجديد. التحكم في فتح المزايا وقفلها دون أي تكلفة إضافية.</div>
+          </div>
         </div>
+        <div id="planWarn"></div>
         <div id="preview" class="note info"></div>
         <div id="formErr" class="note bad hidden"></div>
         <div class="row" style="margin-top:14px"><button class="btn primary" id="issueBtn">إصدار الترخيص</button></div>
@@ -174,20 +245,36 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
     <section id="tab-clients" class="hidden">
       <div class="stats" id="stats"></div>
       <div class="panel">
-        <div class="row" style="margin-bottom:10px"><input type="search" id="q" placeholder="بحث بالاسم أو الكود أو الرقم" style="flex:1;min-width:200px"></div>
+        <div class="row" style="margin-bottom:10px"><input type="search" id="q" placeholder="بحث بالاسم أو الكود أو الرقم" style="flex:1;min-width:200px">
+        <select id="filter" style="width:auto" aria-label="تصفية العملاء">
+          <option value="all">كل العملاء</option><option value="active">فعّال</option>
+          <option value="lifetime">مدى الحياة</option>
+          <option value="soon">ينتهي خلال 30 يومًا</option><option value="expired">منتهي</option><option value="revoked">موقوف</option>
+        </select></div>
         <div class="table-wrap"><table>
-          <thead><tr><th>الاسم</th><th>الجهاز</th><th>مرات التفعيل</th><th>إجمالي المدد</th><th>ينتهي في</th><th>الحالة</th><th></th></tr></thead>
+          <thead><tr><th>الاسم</th><th>الجهاز</th><th>الخطة</th><th>المزايا</th><th>مرات التفعيل</th><th>إجمالي المدد</th><th>ينتهي في</th><th>الحالة</th><th></th></tr></thead>
           <tbody id="rows"></tbody>
         </table></div>
-        <div id="empty" class="hint hidden" style="padding:14px 4px">لا يوجد عملاء بعد. أصدر أول ترخيص من تبويب «إصدار ترخيص».</div>
+        <div id="empty" class="hint hidden" style="padding:14px 4px">لا يوجد عملاء بعد. يُصدَر أول ترخيص من تبويب «إصدار ترخيص».</div>
       </div>
     </section>
 
     <!-- Tools -->
     <section id="tab-tools" class="hidden">
       <div class="panel">
+        <h2>الخطط الافتراضية</h2>
+        <p class="hint" style="margin-top:0">خطط جاهزة تملأ المدة ومفاتيح المزايا الإحدى عشرة عند إصدار ترخيص، ويمكن تعديلها أو حذفها أو إضافة غيرها، دون أي تكلفة إضافية. من الخطط الجاهزة عرض مجاني محدود لمدة شهر بمزايا أساسية فقط، وخطط كاملة المزايا. كلها قابلة للتعديل.</p>
+        <div id="dpList"></div>
+        <div class="row" style="margin-top:6px">
+          <button class="btn" id="dpAdd">إضافة خطة افتراضية</button>
+          <button class="btn" id="dpAddPresets">إضافة الخطط الجاهزة</button>
+          <button class="btn primary" id="dpSave">حفظ الخطط الافتراضية</button>
+        </div>
+        <div id="dpErr" class="note bad hidden"></div>
+      </div>
+      <div class="panel">
         <h2>النسخة الاحتياطية</h2>
-        <p class="hint" style="margin-top:0">البيانات تُحفظ تلقائيًا على هذا الجهاز، ومعها نسخ تلقائية دورية. لكن لو الجهاز نفسه ضاع أو اتعمله فورمات تضيع كلها، فخذ نسخة يدوية بعد كل مجموعة تراخيص واحفظها خارج الجهاز (فلاشة + تخزين آخر). المفتاح داخل النسخة مشفّر بكلمة السر.</p>
+        <p class="hint" style="margin-top:0">تُحفظ البيانات تلقائيًا على هذا الجهاز، ومعها نسخ تلقائية دورية. غير أن فقدان الجهاز نفسه أو تهيئته يُفقدها جميعًا، لذا يُنصح بأخذ نسخة يدوية بعد كل مجموعة تراخيص وحفظها خارج الجهاز. والمفتاح داخل النسخة مشفّر بكلمة السر.</p>
         <div class="row">
           <button class="btn primary" id="bkBtn">تنزيل نسخة احتياطية</button>
           <button class="btn" id="restoreBtn">استعادة من نسخة</button>
@@ -196,16 +283,25 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
         <div id="storeBox" class="hidden" style="margin-top:12px"></div>
       </div>
       <div class="panel">
+        <h2>حماية المفتاح</h2>
+        <div id="secInfo" class="hint" style="margin-top:0"></div>
+      </div>
+      <div class="panel">
         <h2>المفتاح العام (يوضع داخل برنامج الصيانة لاحقًا)</h2>
-        <p class="hint" style="margin-top:0">هذا المفتاح يتحقق من صحة التراخيص فقط، ولا يمكن استخدامه لإصدار تراخيص، فلا مشكلة في أن يكون ظاهرًا.</p>
+        <p class="hint" style="margin-top:0">هذا المفتاح يتحقق من صحة التراخيص فقط، ولا يمكن استخدامه لإصدار تراخيص، ولا ضرر في ظهوره.</p>
         <textarea id="pubKey" class="mono" readonly></textarea>
         <div class="row" style="margin-top:8px"><button class="btn" id="copyPub">نسخ المفتاح العام</button></div>
       </div>
       <div class="panel">
         <h2>فحص ترخيص</h2>
-        <p class="hint" style="margin-top:0">الصق أي ترخيص للتأكد من أنه أصلي ومعرفة بياناته.</p>
+        <p class="hint" style="margin-top:0">الصق أي ترخيص للتأكد من أنه أصلي ومعرفة بياناته وخطته.</p>
         <textarea id="vLic" class="mono"></textarea>
-        <div class="row" style="margin-top:8px"><button class="btn" id="vBtn">فحص</button></div>
+        <div style="margin-top:14px">
+          <label for="vHw">بصمة عتاد الجهاز المتوقعة (اختيارية)</label>
+          <input type="text" id="vHw" class="mono" autocomplete="off" spellcheck="false">
+          <div class="hint">إن أُدخلت، يُتحقق من تطابقها مع بصمة العتاد المسجلة في الترخيص.</div>
+        </div>
+        <div class="row" style="margin-top:12px"><button class="btn" id="vBtn">فحص</button></div>
         <div id="vOut"></div>
       </div>
     </section>
@@ -216,20 +312,48 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
   <div class="toast" id="toast" role="status"></div>
 </div>
 
+<script src="license-core.js"></script>
 <script>
 "use strict";
+const Core = window.LicenseCore;
 const KEY = "licenseTool.v1";
 const UNITS = {day:"يوم", week:"أسبوع", month:"شهر", year:"سنة"};
+const FEATURE_LABELS = {sync:"المزامنة", reports:"التقارير", shortages:"النواقص",
+  inventory:"المخزون", customers:"العملاء", suppliers:"الموردون", repairs:"الصيانة",
+  treasury:"الخزينة", backup:"النسخ الاحتياطي", whatsapp:"واتساب", export:"التصدير"};
+// Concise label for tables: how many of the 11 are open, and which are locked.
+const featuresLabel = f => {
+  if (f === null || f === undefined) return "كل المزايا مفتوحة (ترخيص قديم دون تقييد)";
+  if (f.length === Core.FEATURES.length) return "كل المزايا مفتوحة (" + f.length + " من " + Core.FEATURES.length + ")";
+  if (!f.length) return "لا مزايا مفتوحة (0 من " + Core.FEATURES.length + ")";
+  const locked = Core.FEATURES.filter(x => !f.includes(x));
+  return f.length + " من " + Core.FEATURES.length + " مفتوحة — المقفولة: " +
+    locked.map(x => FEATURE_LABELS[x] || x).join("، ");
+};
+// Explicit locked/open state of every feature, for one licence.
+const featureStatesLabel = f => f === null || f === undefined
+  ? "كل المزايا مفتوحة (ترخيص قديم دون تقييد)"
+  : Core.FEATURES.map(x => FEATURE_LABELS[x] + ": " + (f.includes(x) ? "مفتوحة" : "مقفولة")).join("، ");
+function syncToggleStates(scope){
+  (scope || document).querySelectorAll(".feat input[type=checkbox]").forEach(i => {
+    const st = i.closest(".feat").querySelector(".feat-state");
+    if (st) st.textContent = i.checked ? "مفتوحة" : "مقفولة";
+  });
+  const row = $("#featRow"), count = $("#featCount");
+  if (row && count){
+    const open = row.querySelectorAll("input[data-feat]:checked").length;
+    count.textContent = open + " من " + Core.FEATURES.length + " مزايا مفتوحة لهذا العميل";
+  }
+}
 const enc = new TextEncoder(), dec = new TextDecoder();
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 /* ---------- encoding ---------- */
-const b64u = buf => { let s=""; new Uint8Array(buf).forEach(b => s += String.fromCharCode(b)); return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); };
-const unb64u = str => { str = str.replace(/-/g,"+").replace(/_/g,"/"); while (str.length % 4) str += "="; return Uint8Array.from(atob(str), c => c.charCodeAt(0)); };
+const b64u = Core.b64u, unb64u = Core.unb64u;
 
 /* ---------- dates (local, YYYY-MM-DD) ---------- */
-const fmt = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const fmt = Core.fmtDate;
 const parseD = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); };
 const today = () => fmt(new Date());
 const daysBetween = (a,b) => Math.round((parseD(b) - parseD(a)) / 864e5);
@@ -246,87 +370,144 @@ function addDur(startStr, n, unit){
   return fmt(d);
 }
 
-/* ---------- crypto ---------- */
-async function deriveKey(pw, salt){
-  const km = await crypto.subtle.importKey("raw", enc.encode(pw), "PBKDF2", false, ["deriveKey"]);
-  return crypto.subtle.deriveKey({name:"PBKDF2", salt, iterations:250000, hash:"SHA-256"}, km, {name:"AES-GCM", length:256}, false, ["encrypt","decrypt"]);
-}
-let S = null;      // state
-let priv = null;   // unlocked private key (memory only)
+/* ---------- crypto + fail-closed vault ---------- */
+let S = null;                    // state (clients + wrapped key; never plaintext key)
+const vault = Core.createVault(); // private key lives here only while unlocked
+const IDLE_LOCK_MS = 10 * 60e3;   // auto-lock after 10 minutes without activity
+let idleTimer = null, migratedNote = false, legacyNote = false;
 
 async function setupKeys(pw){
   const kp = await crypto.subtle.generateKey({name:"ECDSA", namedCurve:"P-256"}, true, ["sign","verify"]);
   const pub = await crypto.subtle.exportKey("jwk", kp.publicKey);
   const prv = await crypto.subtle.exportKey("jwk", kp.privateKey);
-  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
-  const key = await deriveKey(pw, salt);
-  const ct = await crypto.subtle.encrypt({name:"AES-GCM", iv}, key, enc.encode(JSON.stringify(prv)));
-  S = { v:1, pub:{kty:pub.kty, crv:pub.crv, x:pub.x, y:pub.y}, wrapped:{s:b64u(salt), i:b64u(iv), d:b64u(ct)}, clients:[], lastBackup:null, dirty:true };
-  priv = await crypto.subtle.importKey("jwk", prv, {name:"ECDSA", namedCurve:"P-256"}, false, ["sign"]);
-  save();
+  S = { v:2, pub:{kty:pub.kty, crv:pub.crv, x:pub.x, y:pub.y},
+        wrapped: await Core.wrapPrivateJwk(prv, pw),
+        clients:[], defaultPlans:Core.seedDefaultPlans(),
+        lastBackup:null, dirty:true, auth:Core.registerSuccess() };
+  vault.unlock(await crypto.subtle.importKey("jwk", prv, {name:"ECDSA", namedCurve:"P-256"}, false, ["sign"]));
+  await save();
 }
 async function unlockKeys(pw){
-  const w = S.wrapped, key = await deriveKey(pw, unb64u(w.s));
-  const pt = await crypto.subtle.decrypt({name:"AES-GCM", iv:unb64u(w.i)}, key, unb64u(w.d));
-  priv = await crypto.subtle.importKey("jwk", JSON.parse(dec.decode(pt)), {name:"ECDSA", namedCurve:"P-256"}, false, ["sign"]);
+  // Throws on wrong password / damaged wrap. On success, a legacy wrap is
+  // re-wrapped with the stronger KDF before the key enters the vault; the
+  // stored blob is only replaced in memory here and persisted by the caller,
+  // so a failed save leaves the old (still valid) wrap on disk untouched.
+  const opened = await Core.unwrapPrivateJwk(S.wrapped, pw);
+  if (opened.needsMigration){
+    S.wrapped = await Core.wrapPrivateJwk(opened.jwk, pw);
+    migratedNote = true;
+  }
+  vault.unlock(await crypto.subtle.importKey("jwk", opened.jwk, {name:"ECDSA", namedCurve:"P-256"}, false, ["sign"]));
 }
-async function signLicense(payload){
-  const p = b64u(enc.encode(JSON.stringify(payload)));
-  const sig = await crypto.subtle.sign({name:"ECDSA", hash:"SHA-256"}, priv, enc.encode(p));
-  return "LIC1." + p + "." + b64u(sig);
-}
-async function verifyLicense(lic){
-  const parts = lic.trim().split(".");
-  if (parts.length !== 3 || parts[0] !== "LIC1") throw new Error("صيغة الترخيص غير صحيحة");
-  const pk = await crypto.subtle.importKey("jwk", S.pub, {name:"ECDSA", namedCurve:"P-256"}, false, ["verify"]);
-  const ok = await crypto.subtle.verify({name:"ECDSA", hash:"SHA-256"}, pk, unb64u(parts[2]), enc.encode(parts[1]));
-  if (!ok) return { ok:false, payload:null };
-  return { ok:true, payload: JSON.parse(dec.decode(unb64u(parts[1]))) };
+const signLicense = payload => vault.sign(payload); // refuses while locked
+const verifyLicense = lic => Core.verifyLicense(lic, S.pub);
+function armIdleLock(){
+  clearTimeout(idleTimer);
+  if (!vault.locked) idleTimer = setTimeout(() => lockNow("idle"), IDLE_LOCK_MS);
 }
 
 /* ---------- storage ---------- */
 const NATIVE = !!window.nativeStore;
-function load(){
-  try {
-    if (NATIVE){
-      const raw = nativeStore.load();
-      if (raw){
-        try { return JSON.parse(raw); }
-        catch(e){ alert("ملف البيانات تالف. افتح مجلد البيانات ثم مجلد backups واستعد آخر نسخة."); return null; }
-      }
-      const old = localStorage.getItem(KEY);          // ترحيل بيانات النسخة القديمة (إن وجدت)
-      if (old){ const d = JSON.parse(old); nativeStore.save(old); return d; }
-      return null;
+function normalizeState(state){
+  state.clients.forEach(c => {
+    if (!Array.isArray(c.acts)) c.acts = [];
+    // Records from before plans existed are term plans without hardware.
+    const la = c.acts[c.acts.length-1];
+    if (c.plan === undefined) c.plan = Core.planOf(la);
+    if (c.hw === undefined) c.hw = (la && la.hw) || null;
+    if (c.features === undefined) c.features = Core.featuresOf(la); // null = pre-gating
+    // Legacy records gated only sync/reports/shortages: expand to the
+    // effective list (newer features open) and mark the current schema, so
+    // renewing never locks the eight newer features by accident. Records
+    // already carrying fv keep their exact toggles.
+    if (Array.isArray(c.features) && c.fv !== Core.FEATURE_VERSION){
+      c.features = Core.effectiveFeatures(c.features, c.fv);
+      c.fv = Core.FEATURE_VERSION;
     }
-    const r = localStorage.getItem(KEY); return r ? JSON.parse(r) : null;
-  } catch(e){ return null; }
+    c.acts.forEach(a => {
+      if (a && Array.isArray(a.features) && a.fv !== Core.FEATURE_VERSION){
+        a.features = Core.effectiveFeatures(a.features, a.fv);
+        a.fv = Core.FEATURE_VERSION;
+      }
+    });
+  });
+  // Editable default plans; seed the example only when none were ever stored.
+  const dps = Core.normalizeDefaultPlans(state.defaultPlans);
+  state.defaultPlans = dps === null ? Core.seedDefaultPlans() : dps;
+  state.auth = Core.normalizeAuth(state.auth);
+  if (!("lastBackup" in state)) state.lastBackup = null;
+  state.dirty = !!state.dirty;
+  return state;
 }
+// Returns {state, legacy} | {corrupt:true} | null (first run).
+// Corrupt data is refused as-is: nothing is overwritten, so the file and the
+// automatic backups stay available for restore. Setup is never offered over
+// existing-but-corrupt data (that would destroy the key and the records).
+async function load(){
+  const read = async raw => {
+    try { return await Core.unwrapDataFile(JSON.parse(raw)); }
+    catch(e){ return { corrupt:true }; }
+  };
+  if (NATIVE){
+    const raw = nativeStore.load();
+    if (raw) return read(raw);
+    const old = localStorage.getItem(KEY);          // ترحيل بيانات النسخة القديمة (إن وجدت)
+    if (old) return read(old);
+    return null;
+  }
+  const r = localStorage.getItem(KEY);
+  return r ? read(r) : null;
+}
+let persistChain = Promise.resolve();
 function persist(){
-  try {
-    const j = JSON.stringify(S);
-    if (NATIVE) return nativeStore.save(j) === true;
-    localStorage.setItem(KEY, j); return true;
-  } catch(e){ return false; }
+  const snapshot = JSON.parse(JSON.stringify(S));   // freeze before async checksum
+  const run = async () => {
+    try {
+      const j = JSON.stringify(await Core.wrapDataFile(snapshot));
+      if (NATIVE) return nativeStore.save(j) === true;
+      localStorage.setItem(KEY, j); return true;
+    } catch(e){ return false; }
+  };
+  const p = persistChain.then(run, run);
+  persistChain = p;
+  return p;
 }
-function save(){
+async function save(){
   S.dirty = true;
-  if (!persist()) alert("تعذر حفظ البيانات على الجهاز. نزّل نسخة احتياطية فورًا.");
+  const ok = await persist();
+  if (!ok) alert("تعذر حفظ البيانات على الجهاز. نزّل نسخة احتياطية فورًا.");
   renderBanner();
+  return ok;
 }
 
 /* ---------- helpers ---------- */
 const norm = s => s.replace(/\s+/g,"").toUpperCase();
 const uid = () => b64u(crypto.getRandomValues(new Uint8Array(8)));
-const findByDevice = code => S.clients.find(c => c.device === code);
-const lastAct = c => c.acts[c.acts.length-1];
+const findByDevice = code => {
+  const canon = Core.canonicalDevice(code);
+  return S.clients.find(c => canon ? Core.canonicalDevice(c.device) === canon
+                                   : Core.normDevice(c.device) === Core.normDevice(code));
+};
+const lastAct = c => c.acts[c.acts.length-1] || {exp:today(), n:1, unit:"month", seq:0};
 const lastExp = c => lastAct(c).exp;
-const totalDays = c => c.acts.reduce((t,a) => t + daysBetween(a.start, a.exp), 0);
-const totalMonthsLabel = c => { const m = totalDays(c)/30.44; return (Math.round(m*10)/10).toString().replace(/\.0$/,"") + " شهر"; };
+const clientPlan = c => Core.planOf(c && c.acts && c.acts.length ? lastAct(c) : c);
+const planLabel = pl => pl === "lifetime" ? "مدى الحياة" : "محدد المدة";
+const expLabel = c => clientPlan(c) === "lifetime" ? "مدى الحياة" : lastExp(c);
+// Lifetime activations carry the sentinel expiry; never count it as days.
+const totalDays = c => c.acts.reduce((t,a) => Core.isLifetime(a) ? t : t + daysBetween(a.start, a.exp), 0);
+const totalMonthsLabel = c => {
+  if (clientPlan(c) === "lifetime") return "مدى الحياة";
+  const m = totalDays(c)/30.44;
+  return (Math.round(m*10)/10).toString().replace(/\.0$/,"") + " شهر";
+};
 const durLabel = (n,u) => n + " " + UNITS[u];
+const actDurLabel = a => Core.isLifetime(a) ? "مدى الحياة" : durLabel(a.n, a.unit);
 function statusOf(c){
+  if (Core.isRevoked(c)) return {cls:"bad", text:"موقوف", left:0};
+  if (clientPlan(c) === "lifetime") return {cls:"ok", text:"فعّال — مدى الحياة", left:Infinity};
   const left = daysBetween(today(), lastExp(c));
   if (left <= 0) return {cls:"bad", text:"منتهي", left};
-  if (left <= 30) return {cls:"warn", text:"ينتهي خلال " + left + " يوم", left};
+  if (left <= 30) return {cls:"warn", text:"ينتهي خلال " + left + " يومًا", left};
   return {cls:"ok", text:"فعّال", left};
 }
 function waNumber(p){
@@ -343,29 +524,52 @@ async function copy(text){
   toast("تم النسخ");
 }
 
-/* ---------- gate (setup / unlock) ---------- */
-function showGate(mode){
+/* ---------- gate (setup / unlock / corrupt) ---------- */
+function showGate(mode, message){
   $("#main").classList.add("hidden"); $("#gate").classList.remove("hidden");
   $("#gateErr").classList.add("hidden"); $("#pw").value=""; $("#pw2").value="";
-  const setup = mode === "setup";
+  const setup = mode === "setup", corrupt = mode === "corrupt";
+  $("#pwBox").classList.toggle("hidden", corrupt);
   $("#pw2Box").classList.toggle("hidden", !setup);
-  $("#gateTitle").textContent = setup ? "إعداد الأداة لأول مرة" : "فتح الأداة";
-  $("#gateText").textContent = setup ? "اختر كلمة سر قوية. هي التي تحمي مفتاح إصدار التراخيص، ولا يمكن استرجاعها إن نُسيت." : "اكتب كلمة السر للمتابعة.";
+  $("#gateBtn").classList.toggle("hidden", corrupt);
+  $("#gateTitle").textContent = setup ? "إعداد الأداة لأول مرة" : corrupt ? "البيانات تالفة" : "فتح الأداة";
+  $("#gateText").textContent = message || (setup
+    ? "اختر كلمة سر قوية. هي التي تحمي مفتاح إصدار التراخيص، ولا يمكن استرجاعها إن نُسيت."
+    : corrupt
+    ? "تعذر التحقق من سلامة ملف البيانات، فلم يُفتح ولم يُستبدل بشيء. استعد آخر نسخة احتياطية سليمة، وستبقى النسخ التلقائية كما هي."
+    : "اكتب كلمة السر للمتابعة.");
   $("#gateBtn").textContent = setup ? "إنشاء المفتاح والبدء" : "فتح";
   $("#gateBtn").dataset.mode = mode;
-  $("#pw").focus();
+  if (!corrupt) $("#pw").focus();
 }
 function gateError(t){ const e=$("#gateErr"); e.textContent=t; e.classList.remove("hidden"); }
 async function gateSubmit(){
   const mode = $("#gateBtn").dataset.mode, pw = $("#pw").value;
-  if (pw.length < 6) return gateError("كلمة السر لازم تكون 6 أحرف على الأقل.");
+  if (mode === "corrupt") return;
+  if (pw.length < 6) return gateError("كلمة السر يجب أن تكون 6 أحرف على الأقل.");
   $("#gateBtn").disabled = true;
   try {
     if (mode === "setup"){
       if (pw !== $("#pw2").value) return gateError("كلمتا السر غير متطابقتين.");
       await setupKeys(pw);
     } else {
-      try { await unlockKeys(pw); } catch(e){ return gateError("كلمة السر غير صحيحة."); }
+      const lock = Core.checkLockout(S.auth);
+      if (lock.locked){
+        vault.lock("lockout");
+        return gateError("المحاولات مقفولة مؤقتًا. انتظر " + Math.ceil(lock.remainingMs/1000) + " ثانية ثم حاول مجددًا.");
+      }
+      try { await unlockKeys(pw); }
+      catch(e){
+        vault.lock("auth");   // fail-closed: no key material stays in memory
+        const r = Core.registerFailure(S.auth);
+        S.auth = r.auth;
+        await persist();      // throttling survives restart; records untouched
+        return gateError(r.delayMs
+          ? "كلمة السر غير صحيحة. قُفلت المحاولات لمدة " + Math.ceil(r.delayMs/1000) + " ثانية."
+          : "كلمة السر غير صحيحة، أو بيانات المفتاح تالفة.");
+      }
+      S.auth = Core.registerSuccess();
+      await persist();        // also stores KDF migration / legacy upgrade
     }
     enterApp();
   } finally { $("#gateBtn").disabled = false; }
@@ -373,9 +577,17 @@ async function gateSubmit(){
 function enterApp(){
   $("#gate").classList.add("hidden"); $("#main").classList.remove("hidden");
   $("#pubKey").value = JSON.stringify(S.pub);
-  renderAll(); updatePreview();
+  renderAll(); updatePreview(); armIdleLock();
+  if (migratedNote){ migratedNote = false; toast("تمت ترقية حماية المفتاح"); }
+  else if (legacyNote){ legacyNote = false; toast("تمت ترقية ملف البيانات"); }
 }
-function lockNow(){ priv = null; showGate("unlock"); }
+function lockNow(reason){
+  vault.lock(reason || "manual");
+  clearTimeout(idleTimer);
+  const d = $("#dlg"); if (d.open) d.close();
+  $("#result").innerHTML = ""; $("#vLic").value = ""; $("#vHw").value = ""; $("#vOut").innerHTML = "";
+  showGate("unlock", reason === "idle" ? "قُفلت الأداة تلقائيًا بعد فترة خمول. اكتب كلمة السر للمتابعة." : undefined);
+}
 
 /* ---------- tabs ---------- */
 function setTab(name){
@@ -386,34 +598,79 @@ function setTab(name){
 }
 
 /* ---------- issue form: smart device recognition ---------- */
-let autoName = "";
+let autoName = "", autoHwFor = "";
+const selectedPlan = () => (document.querySelector('input[name="plan"]:checked') || {}).value || "term";
+function setPlan(pl){
+  document.querySelectorAll('input[name="plan"]').forEach(r => { r.checked = r.value === pl; });
+}
+const selectedFeatures = () => Core.normalizeFeatures(
+  [...document.querySelectorAll('#featRow input[data-feat]:checked')].map(i => i.dataset.feat));
+function setFeatures(f){
+  const list = f === null || f === undefined ? Core.FEATURES : f; // legacy = all
+  document.querySelectorAll('#featRow input[data-feat]').forEach(i => { i.checked = list.includes(i.dataset.feat); });
+  syncToggleStates($("#featRow"));
+}
 function currentCalc(){
-  const code = norm($("#dev").value);
+  const raw = norm($("#dev").value);
+  const code = Core.canonicalDevice(raw) || raw;
   const n = parseInt($("#amt").value, 10), unit = $("#unit").value;
+  const plan = selectedPlan();
+  const hw = Core.normalizeHw($("#hw").value);
   const c = code ? findByDevice(code) : null;
   let start = today(), extend = false;
-  if (c && lastExp(c) > start){ start = lastExp(c); extend = true; }
-  const exp = (n > 0) ? addDur(start, n, unit) : null;
-  return {code, n, unit, c, start, extend, exp};
+  // A lifetime record has no real expiry to extend from; a new term or a
+  // re-issued lifetime license simply starts today.
+  if (plan === "term" && c && clientPlan(c) !== "lifetime" && lastExp(c) > start){
+    start = lastExp(c); extend = true;
+  }
+  const exp = plan === "lifetime" ? Core.LIFETIME_EXPIRY
+            : (n > 0) ? addDur(start, n, unit) : null;
+  return {code, n, unit, plan, hw, features:selectedFeatures(), c, start, extend, exp};
 }
 function updatePreview(){
-  const {code, n, unit, c, start, extend, exp} = currentCalc();
+  const {code, n, unit, plan, hw, features, c, start, extend, exp} = currentCalc();
   const info = $("#devInfo");
-  if (!code){ info.innerHTML = ""; }
-  else if (c){
+  const notes = [];
+  const lifetime = plan === "lifetime";
+  $("#durBox").classList.toggle("hidden", lifetime);
+  $("#planWarn").innerHTML = lifetime
+    ? '<div class="note warn"><b>تنبيه:</b> ترخيص مدى الحياة مرتبط بعتاد جهاز واحد فقط' +
+      (hw ? ' (بصمة العتاد المدخلة)' : '') +
+      '. تغيير العتاد يُبطل الترخيص، ويستلزم اشتراكًا جديدًا.' +
+      (hw ? '' : ' لم تُدخل بصمة العتاد بعد؛ يُنصح بنسخها من معلومات كود جهاز العميل قبل الإصدار.') + '</div>'
+    : (hw ? '<div class="note info">سيُربط هذا الترخيص ببصمة العتاد المدخلة، فلا يعمل على عتاد آخر.</div>' : '');
+  if (code && c){
     const st = statusOf(c);
-    info.innerHTML = '<div class="note ' + (st.cls==="bad"?"warn":"ok") + '"><b>جهاز معروف:</b> ' + esc(c.name) + ' — فُعّل ' + c.acts.length + ' مرة، ' +
-      (st.cls==="bad" ? 'انتهى ترخيصه في ' + lastExp(c) : 'ينتهي في ' + lastExp(c)) + '. هذا <b>تجديد</b>.</div>';
+    const cur = clientPlan(c) === "lifetime"
+      ? 'ترخيصه الحالي <b>مدى الحياة</b>'
+      : (st.cls==="bad" && !Core.isRevoked(c) ? 'انتهى ترخيصه في ' + lastExp(c) : 'ينتهي ترخيصه في ' + lastExp(c));
+    notes.push('<div class="note ' + (Core.isRevoked(c) ? "bad" : st.cls==="bad" ? "warn" : "ok") + '"><b>جهاز معروف:</b> ' + esc(c.name) + ' — فُعّل ' + c.acts.length + ' مرة، ' +
+      cur + '. هذا <b>تجديد</b>.</div>');
+    // Prefill the recorded hardware fingerprint once per device code, so
+    // clearing it deliberately (new hardware) is not undone on each keystroke.
+    if (c.hw && autoHwFor !== code){
+      if (!$("#hw").value.trim()) $("#hw").value = c.hw;
+      autoHwFor = code;
+    }
+    if (Core.isRevoked(c)) notes.push('<div class="note bad"><b>هذا العميل موقوف</b> منذ ' + esc(c.revoked.at) + (c.revoked.reason ? ' — ' + esc(c.revoked.reason) : '') + '. لن يصدر له ترخيص حتى يُرفع الإيقاف من تفاصيل العميل.</div>');
     if (!$("#nm").value.trim() || $("#nm").value === autoName){ $("#nm").value = c.name; autoName = c.name; }
     if (!$("#ph").value.trim() && c.phone) $("#ph").value = c.phone;
-  } else {
-    info.innerHTML = '<div class="note info"><b>جهاز جديد</b> — لم يُفعَّل من قبل.</div>';
+  } else if (code && Core.isCanonicalDevice(code)){
+    notes.push('<div class="note info"><b>جهاز جديد</b> — لم يُفعَّل من قبل.</div>');
+  } else if (code){
+    notes.push('<div class="note warn"><b>صيغة كود الجهاز غير مكتملة.</b> الصق الكود كما أرسله العميل تمامًا.</div>');
   }
+  const dupes = code ? Core.duplicateDevices(S.clients).filter(g => g.device === code || Core.normDevice(g.device) === Core.normDevice(code)) : [];
+  if (dupes.length) notes.push('<div class="note warn"><b>تنبيه:</b> كود الجهاز مسجل لأكثر من عميل (' + dupes[0].clients.map(x => esc(x.name)).join("، ") + '). راجع السجلات قبل الإصدار.</div>');
+  info.innerHTML = notes.join("");
   const name = $("#nm").value.trim();
   const others = name ? S.clients.filter(x => x.name === name && x.device !== code).length : 0;
   let html;
-  if (!exp) html = "اكتب مدة صحيحة.";
-  else html = 'المدة: <b>' + durLabel(n, unit) + '</b> — تبدأ من ' + start + (extend ? ' (بعد نهاية الاشتراك الحالي)' : '') + ' وتنتهي يوم <b>' + exp + '</b>.';
+  if (lifetime) html = 'الخطة: <b>مدى الحياة</b> — يبدأ الترخيص من ' + start + ' ولا ينتهي، وهو مرتبط بعتاد جهاز واحد فقط.';
+  else if (!exp) html = "اكتب مدة صحيحة.";
+  else html = 'الخطة: <b>اشتراك محدد المدة</b> — المدة: <b>' + durLabel(n, unit) + '</b>، تبدأ من ' + start + (extend ? ' (بعد نهاية الاشتراك الحالي)' : '') + ' وتنتهي يوم <b>' + exp + '</b>.';
+  html += '<br>مزايا هذا الترخيص: <b>' + esc(featureStatesLabel(features)) + '</b>.';
+  if (hw && !Core.isValidHw(hw)) html += '<br>تنبيه: بصمة العتاد المدخلة غير صالحة. انسخها كما تظهر في معلومات كود جهاز العميل.';
   if (others) html += '<br>تنبيه: «' + esc(name) + '» لديه ' + others + ' جهاز آخر مسجل.';
   $("#preview").innerHTML = html;
 }
@@ -421,32 +678,64 @@ function formError(t){ const e=$("#formErr"); if(t){ e.textContent=t; e.classLis
 
 async function issue(){
   formError("");
-  const {code, n, unit, c, start, exp} = currentCalc();
+  if (vault.locked){ lockNow("manual"); return; }
+  const {code, n, unit, plan, hw, features, c, start, exp} = currentCalc();
   const name = $("#nm").value.trim(), phone = $("#ph").value.trim();
-  if (code.length < 6) return formError("الصق كود الجهاز كاملًا.");
   if (!name) return formError("اكتب اسم صاحب الترخيص.");
-  if (!(n > 0) || !exp) return formError("اكتب مدة صحيحة.");
+  if (plan === "term" && (!(n > 0) || !exp)) return formError("اكتب مدة صحيحة.");
+  if (hw && !Core.isValidHw(hw)) return formError("بصمة العتاد غير صالحة. انسخها كما تظهر في معلومات كود جهاز العميل.");
+  // New codes are LIC2 and require the canonical device format. A device
+  // already on record in a legacy form may still be renewed as recorded.
+  if (!Core.isCanonicalDevice(code) && !c) return formError("صيغة كود الجهاز غير صحيحة. الصقه كما أرسله العميل تمامًا.");
+  if (c && !Core.canIssue(c).ok) return formError("هذا العميل موقوف. ارفع الإيقاف من تفاصيل العميل أولًا.");
+  if (plan === "lifetime" && !hw &&
+      !confirm("لم تُدخل بصمة العتاد. ترخيص مدى الحياة مرتبط بعتاد جهاز واحد فقط، وتغيير العتاد يُبطله ويستلزم اشتراكًا جديدًا. متابعة الإصدار دون بصمة العتاد؟")) return;
+  const dupes = Core.duplicateDevices(S.clients).filter(g => g.device === code || Core.normDevice(g.device) === Core.normDevice(code));
+  if (dupes.length && !confirm("كود الجهاز مسجل لأكثر من عميل. متابعة الإصدار لهذا السجل؟")) return;
+  const chain = Core.nextChain(c);
+  let lic;
+  try {
+    const payload = Core.buildPayloadV2({device: code, name, plan, hw, features, expiryDate: exp, seq: chain.seq, prevK: chain.prevK});
+    lic = await signLicense(payload);
+  } catch(e){
+    if (e.code === "vault-locked"){ lockNow("manual"); return; }
+    return formError(e.message || "تعذر إصدار الترخيص.");
+  }
   let client = c;
-  if (!client){ client = {id:uid(), device:code, name, phone, acts:[]}; S.clients.push(client); }
-  else { client.name = name; client.phone = phone; }
-  const seq = client.acts.length + 1;
-  const lic = await signLicense({v:1, d:code, n:name, i:today(), e:exp, k:seq});
-  client.acts.push({date:today(), start, exp, n, unit, seq, kind: seq === 1 ? "جديد" : "تجديد", lic});
-  save(); renderAll();
+  if (!client){ client = {id:uid(), device:code, name, phone, plan, hw, features, fv:Core.FEATURE_VERSION, acts:[]}; S.clients.push(client); }
+  else { client.name = name; client.phone = phone; client.plan = plan; client.hw = hw; client.features = features; client.fv = Core.FEATURE_VERSION; if (Core.isCanonicalDevice(code)) client.device = code; }
+  client.acts.push({date:today(), start, exp, n: plan === "lifetime" ? null : n, unit: plan === "lifetime" ? null : unit,
+                    plan, hw, features, fv:Core.FEATURE_VERSION, seq:chain.seq, prevK:chain.prevK,
+                    kind: chain.seq === 1 ? "جديد" : "تجديد", licVersion:2, lic});
+  await save(); renderAll();
   showResult(client, lastAct(client));
   autoName = "";
   updatePreview();
 }
 function waMessage(client, act){
-  return "أهلًا " + client.name + "\nتم تفعيل برنامج الصيانة لمدة " + durLabel(act.n, act.unit) + " (ينتهي يوم " + act.exp + ").\nكود التفعيل:\n" + act.lic;
+  const open = Core.featuresOf(act);
+  const feats = open === null ? "\nمزايا الترخيص: كل المزايا مفتوحة."
+    : "\nالمزايا المفتوحة: " + (open.length ? open.map(x => FEATURE_LABELS[x] || x).join("، ") : "لا شيء") +
+      ".\nالمزايا المقفولة: " + (open.length === Core.FEATURES.length ? "لا شيء"
+        : Core.FEATURES.filter(x => !open.includes(x)).map(x => FEATURE_LABELS[x] || x).join("، ")) + ".";
+  if (Core.isLifetime(act)){
+    return "مرحبًا " + client.name + "\nتم تفعيل برنامج الصيانة بترخيص مدى الحياة." + feats + "\n" +
+      "تنبيه: هذا الترخيص مرتبط بعتاد جهاز واحد فقط، وتغيير العتاد يُبطله ويستلزم اشتراكًا جديدًا.\nكود التفعيل:\n" + act.lic;
+  }
+  return "مرحبًا " + client.name + "\nتم تفعيل برنامج الصيانة لمدة " + durLabel(act.n, act.unit) + " (ينتهي يوم " + act.exp + ")." + feats + "\nكود التفعيل:\n" + act.lic;
 }
 function showResult(client, act){
   const wa = client.phone ? '<a class="btn" target="_blank" rel="noopener" href="https://wa.me/' + waNumber(client.phone) + '?text=' + encodeURIComponent(waMessage(client, act)) + '">إرسال عبر واتساب</a>' : "";
+  const lifetime = Core.isLifetime(act);
   $("#result").innerHTML =
     '<div class="tag"><div class="who">' + esc(client.name) + '</div>' +
-    '<div class="meta">' + act.kind + ' رقم ' + act.seq + ' — ' + durLabel(act.n, act.unit) + ' — ينتهي يوم ' + act.exp + '</div>' +
+    '<div class="meta">' + act.kind + ' رقم ' + act.seq + (act.prevK ? ' (السابق رقم ' + act.prevK + ')' : '') + ' — الخطة: ' + planLabel(Core.planOf(act)) +
+    (lifetime ? ' — لا ينتهي' : ' — ' + durLabel(act.n, act.unit) + ' — ينتهي يوم ' + act.exp) +
+    '<br>مزايا هذا الترخيص: ' + esc(featureStatesLabel(Core.featuresOf(act))) +
+    (act.hw ? '<br>بصمة العتاد: <span class="mono">' + esc(act.hw) + '</span>' : '') + '</div>' +
+    (lifetime ? '<div class="note warn" style="margin:0 0 14px"><b>تنبيه:</b> هذا الترخيص مرتبط بعتاد جهاز واحد فقط. تغيير العتاد يُبطله ويستلزم اشتراكًا جديدًا.</div>' : '') +
     '<div class="code mono" id="licCode">' + esc(act.lic) + '</div>' +
-    '<div class="row" style="margin-top:10px"><button class="btn primary" id="cpLic">نسخ كود التفعيل</button>' + wa + '</div></div>';
+    '<div class="row" style="margin-top:14px"><button class="btn primary" id="cpLic">نسخ كود التفعيل</button>' + wa + '</div></div>';
   $("#cpLic").onclick = () => copy(act.lic);
   $("#result").scrollIntoView({behavior:"smooth", block:"nearest"});
 }
@@ -455,53 +744,170 @@ function showResult(client, act){
 function renderClients(){
   const list = S.clients.slice();
   const q = $("#q").value.trim().toLowerCase();
-  const filtered = list.filter(c => !q || (c.name + " " + c.device + " " + (c.phone||"")).toLowerCase().includes(q))
-                       .sort((a,b) => daysBetween(today(), lastExp(a)) - daysBetween(today(), lastExp(b)));
-  let a=0, w=0, b=0;
-  list.forEach(c => { const s = statusOf(c).cls; if (s==="ok") a++; else if (s==="warn") w++; else b++; });
+  const filter = $("#filter") ? $("#filter").value : "all";
+  const category = c => Core.isRevoked(c) ? "revoked"
+    : clientPlan(c) === "lifetime" ? "lifetime"
+    : statusOf(c).cls === "ok" ? "active" : statusOf(c).cls === "warn" ? "soon" : "expired";
+  const filtered = list.filter(c => (!q || (c.name + " " + c.device + " " + (c.phone||"")).toLowerCase().includes(q))
+                                 && (filter === "all" || (filter === "active"
+                                       ? ["active","lifetime"].includes(category(c))
+                                       : category(c) === filter)))
+                       .sort((a,b) => statusOf(a).left - statusOf(b).left);
+  let a=0, w=0, b=0, r=0;
+  list.forEach(c => { const k = category(c); if (k==="active" || k==="lifetime") a++; else if (k==="soon") w++; else if (k==="revoked") r++; else b++; });
   $("#stats").innerHTML =
     '<div class="stat"><b>' + list.length + '</b><span>إجمالي العملاء</span></div>' +
     '<div class="stat ok"><b>' + a + '</b><span>فعّال</span></div>' +
-    '<div class="stat warn"><b>' + w + '</b><span>ينتهي خلال 30 يوم</span></div>' +
-    '<div class="stat bad"><b>' + b + '</b><span>منتهي</span></div>';
+    '<div class="stat warn"><b>' + w + '</b><span>ينتهي خلال 30 يومًا</span></div>' +
+    '<div class="stat bad"><b>' + b + '</b><span>منتهي</span></div>' +
+    '<div class="stat bad"><b>' + r + '</b><span>موقوف</span></div>';
   $("#empty").classList.toggle("hidden", list.length > 0);
   $("#rows").innerHTML = filtered.map(c => {
     const st = statusOf(c);
     return '<tr><td><b>' + esc(c.name) + '</b></td><td class="mono">' + esc(c.device.slice(0,10)) + (c.device.length>10?"…":"") + '</td>' +
-      '<td><span class="count">' + c.acts.length + '</span></td><td>' + totalMonthsLabel(c) + '</td><td>' + lastExp(c) + '</td>' +
+      '<td>' + planLabel(clientPlan(c)) + '</td><td>' + esc(featuresLabel(Core.featuresOf(c))) + '</td>' +
+      '<td><span class="count">' + c.acts.length + '</span></td><td>' + totalMonthsLabel(c) + '</td><td>' + expLabel(c) + '</td>' +
       '<td><span class="badge ' + st.cls + '">' + st.text + '</span></td>' +
-      '<td><div class="row" style="flex-wrap:nowrap"><button class="btn sm primary" data-renew="' + c.id + '">تجديد</button><button class="btn sm" data-open="' + c.id + '">تفاصيل</button></div></td></tr>';
+      '<td><div class="row" style="flex-wrap:nowrap"><button class="btn sm primary" data-renew="' + c.id + '"' + (Core.isRevoked(c) ? ' disabled title="عميل موقوف"' : '') + '>تجديد</button><button class="btn sm" data-open="' + c.id + '">تفاصيل</button></div></td></tr>';
   }).join("");
   $("#cCount").textContent = list.length;
 }
 function renewClient(id){
   const c = S.clients.find(x => x.id === id); if (!c) return;
+  if (Core.isRevoked(c)){ alert("هذا العميل موقوف. ارفع الإيقاف من تفاصيل العميل أولًا."); return; }
   $("#dev").value = c.device; $("#nm").value = c.name; autoName = c.name; $("#ph").value = c.phone || "";
-  const la = lastAct(c); $("#amt").value = la.n; $("#unit").value = la.unit;
+  const la = lastAct(c);
+  if (la.n) $("#amt").value = la.n;
+  if (la.unit) $("#unit").value = la.unit;
+  setPlan(clientPlan(c));
+  $("#hw").value = c.hw || la.hw || ""; autoHwFor = Core.canonicalDevice(c.device) || c.device;
+  setFeatures(Core.featuresOf(c));
+  $("#preset").value = "";
   $("#result").innerHTML = "";
   setTab("issue"); updatePreview();
 }
 function openClient(id){
   const c = S.clients.find(x => x.id === id); if (!c) return;
   const d = $("#dlg");
+  const revoked = Core.isRevoked(c);
   d.innerHTML =
-    '<h2 style="margin-top:0">' + esc(c.name) + '</h2>' +
-    '<div class="hint mono" style="margin-bottom:10px;word-break:break-all">' + esc(c.device) + '</div>' +
+    '<h2 style="margin-top:0">' + esc(c.name) + (revoked ? ' <span class="badge bad">موقوف</span>' : '') + '</h2>' +
+    '<div class="hint mono" style="margin-bottom:6px;word-break:break-all">' + esc(c.device) + '</div>' +
+    '<div class="hint" style="margin-bottom:12px">الخطة الحالية: <b>' + planLabel(clientPlan(c)) + '</b> — مزايا الترخيص: ' + esc(featureStatesLabel(Core.featuresOf(c))) +
+    (c.hw ? '<br>بصمة العتاد: <span class="mono">' + esc(c.hw) + '</span>' : '') + '</div>' +
+    (clientPlan(c) === "lifetime" ? '<div class="note warn" style="margin:0 0 12px">ترخيص مدى الحياة مرتبط بعتاد جهاز واحد فقط. تغيير العتاد يُبطله ويستلزم اشتراكًا جديدًا.</div>' : '') +
+    (revoked ? '<div class="note bad" style="margin:0 0 12px">موقوف منذ ' + esc(c.revoked.at) + (c.revoked.reason ? ' — ' + esc(c.revoked.reason) : '') +
+      '. الإيقاف يمنع الإصدار والتجديد من هذه الأداة فقط، ولا يلغي ترخيصًا صدر من قبل.</div>' : '') +
     '<div class="grid" style="margin-bottom:12px"><div><label for="eName">الاسم</label><input type="text" id="eName" value="' + esc(c.name) + '"></div>' +
     '<div><label for="ePhone">الواتساب</label><input type="text" id="ePhone" class="mono" value="' + esc(c.phone||"") + '"></div></div>' +
-    '<div class="table-wrap"><table><thead><tr><th>#</th><th>النوع</th><th>التاريخ</th><th>المدة</th><th>ينتهي</th><th></th></tr></thead><tbody>' +
-    c.acts.slice().reverse().map((a,i) => '<tr><td>' + a.seq + '</td><td>' + a.kind + '</td><td>' + a.date + '</td><td>' + durLabel(a.n,a.unit) + '</td><td>' + a.exp + '</td><td><button class="btn sm" data-cp="' + (c.acts.length-1-i) + '">نسخ الكود</button></td></tr>').join("") +
+    '<div class="table-wrap"><table><thead><tr><th>#</th><th>السابق</th><th>النوع</th><th>التاريخ</th><th>الخطة</th><th>المزايا</th><th>المدة</th><th>ينتهي</th><th>الصيغة</th><th></th></tr></thead><tbody>' +
+    c.acts.slice().reverse().map((a,i) => '<tr><td>' + a.seq + '</td><td>' + (a.prevK ?? Math.max(0, a.seq-1)) + '</td><td>' + a.kind + '</td><td>' + a.date + '</td><td>' + planLabel(Core.planOf(a)) + '</td><td>' + esc(featuresLabel(Core.featuresOf(a))) + '</td><td>' + actDurLabel(a) + '</td><td>' + (Core.isLifetime(a) ? "مدى الحياة" : a.exp) + '</td><td class="mono">' + (a.licVersion === 2 || String(a.lic||"").startsWith("LIC2.") ? "LIC2" : "LIC1") + '</td><td><button class="btn sm" data-cp="' + (c.acts.length-1-i) + '">نسخ الكود</button></td></tr>').join("") +
     '</tbody></table></div>' +
-    '<div class="row" style="margin-top:14px;justify-content:space-between"><div class="row"><button class="btn primary" id="eSave">حفظ البيانات</button><button class="btn" id="eClose">إغلاق</button></div><button class="btn danger" id="eDel">حذف العميل</button></div>';
+    '<div class="row" style="margin-top:14px;justify-content:space-between"><div class="row"><button class="btn primary" id="eSave">حفظ البيانات</button><button class="btn" id="eClose">إغلاق</button>' +
+    (revoked ? '<button class="btn" id="eUnrevoke">رفع الإيقاف</button>' : '<button class="btn danger" id="eRevoke">إيقاف العميل</button>') +
+    '</div><button class="btn danger" id="eDel">حذف العميل</button></div>';
   d.querySelectorAll("[data-cp]").forEach(b => b.onclick = () => copy(c.acts[+b.dataset.cp].lic));
   $("#eClose").onclick = () => d.close();
-  $("#eSave").onclick = () => { const n=$("#eName").value.trim(); if(!n) return; c.name=n; c.phone=$("#ePhone").value.trim(); save(); renderAll(); d.close(); toast("تم الحفظ"); };
-  $("#eDel").onclick = () => { if (confirm("حذف «" + c.name + "» وكل سجل تفعيلاته؟ لن يتأثر البرنامج عند العميل، لكن السجل سيضيع.")){ S.clients = S.clients.filter(x => x.id !== c.id); save(); renderAll(); d.close(); } };
+  $("#eSave").onclick = async () => { const n=$("#eName").value.trim(); if(!n) return; c.name=n; c.phone=$("#ePhone").value.trim(); await save(); renderAll(); d.close(); toast("تم الحفظ"); };
+  const revokeBtn = $("#eRevoke"), unrevokeBtn = $("#eUnrevoke");
+  if (revokeBtn) revokeBtn.onclick = async () => {
+    const reason = prompt("سبب الإيقاف (اختياري). سيمنع الإصدار والتجديد من هذه الأداة فقط:", "");
+    if (reason === null) return;
+    c.revoked = { at: today(), reason: reason.trim() };
+    await save(); renderAll(); d.close(); openClient(c.id); toast("تم إيقاف العميل");
+  };
+  if (unrevokeBtn) unrevokeBtn.onclick = async () => {
+    if (!confirm("رفع الإيقاف عن «" + c.name + "» والسماح بالإصدار والتجديد؟")) return;
+    c.revoked = null;
+    await save(); renderAll(); d.close(); openClient(c.id); toast("تم رفع الإيقاف");
+  };
+  $("#eDel").onclick = async () => { if (confirm("حذف «" + c.name + "» وكل سجل تفعيلاته؟ لن يتأثر البرنامج عند العميل، لكن السجل سيضيع.")){ S.clients = S.clients.filter(x => x.id !== c.id); await save(); renderAll(); d.close(); } };
   d.showModal();
+}
+
+/* ---------- configurable default plans ---------- */
+function renderPresets(){
+  const sel = $("#preset"), keep = sel.value;
+  sel.innerHTML = '<option value="">إعداد يدوي</option>' + S.defaultPlans.map((p,i) =>
+    '<option value="' + i + '">' + esc(p.name) + '</option>').join("");
+  sel.value = keep;
+}
+function applyPreset(){
+  const p = S.defaultPlans[+$("#preset").value];
+  if (!p) return;
+  setPlan(p.plan);
+  if (p.plan === "term"){ $("#amt").value = p.n; $("#unit").value = p.unit; }
+  setFeatures(p.features);
+  updatePreview();
+}
+function dpRowHtml(p, i){
+  const feat = Core.FEATURES.map(f =>
+    '<label class="feat"><input type="checkbox" data-dp-feat="' + f + '"' +
+    (p.features.includes(f) ? " checked" : "") +
+    '><span class="switch" aria-hidden="true"></span><span class="feat-name">' + FEATURE_LABELS[f] +
+    '</span><span class="feat-state">' + (p.features.includes(f) ? "مفتوحة" : "مقفولة") + '</span></label>').join("");
+  const unitOpts = Object.keys(UNITS).map(u =>
+    '<option value="' + u + '"' + (p.unit === u ? " selected" : "") + '>' + UNITS[u] + '</option>').join("");
+  return '<div class="dp-row" data-dp="' + i + '" data-dp-id="' + esc(p.id || "") + '"><div class="grid">' +
+    '<div style="grid-column:1/-1"><label>اسم الخطة</label><input type="text" data-dp-name value="' + esc(p.name) + '"></div>' +
+    '<div><label>نوع الخطة</label><select data-dp-plan>' +
+      '<option value="term"' + (p.plan === "term" ? " selected" : "") + '>اشتراك محدد المدة</option>' +
+      '<option value="lifetime"' + (p.plan === "lifetime" ? " selected" : "") + '>مدى الحياة</option></select></div>' +
+    '<div><label>المدة</label><div class="row" style="flex-wrap:nowrap">' +
+      '<input type="number" data-dp-n min="1" max="999" value="' + (p.n || 12) + '" style="width:90px"' + (p.plan === "lifetime" ? " disabled" : "") + '>' +
+      '<select data-dp-unit' + (p.plan === "lifetime" ? " disabled" : "") + '>' + unitOpts + '</select></div></div>' +
+    '<div style="grid-column:1/-1"><label>مزايا هذه الخطة: مفتوحة أو مقفولة</label><div class="feat-row">' + feat + '</div></div>' +
+    '</div><div class="row" style="margin-top:14px"><button class="btn sm danger" data-dp-del="' + i + '">حذف هذه الخطة</button></div></div>';
+}
+let dpDraft = null; // unsaved editor rows; null = show stored plans
+function renderDefaultPlans(){
+  const list = dpDraft || S.defaultPlans;
+  $("#dpList").innerHTML = list.length ? list.map(dpRowHtml).join("")
+    : '<div class="hint" style="margin-bottom:14px">لا توجد خطط افتراضية حاليًا.</div>';
+  $("#dpList").querySelectorAll("[data-dp-plan]").forEach(sel => sel.onchange = () => {
+    const row = sel.closest("[data-dp]"), life = sel.value === "lifetime";
+    row.querySelector("[data-dp-n]").disabled = life;
+    row.querySelector("[data-dp-unit]").disabled = life;
+  });
+  $("#dpList").querySelectorAll("[data-dp-del]").forEach(b => b.onclick = () => {
+    dpDraft = readDefaultPlans() || (dpDraft || S.defaultPlans).slice();
+    dpDraft.splice(+b.dataset.dpDel, 1);
+    renderDefaultPlans();
+  });
+}
+function readDefaultPlans(){
+  const rows = [...$("#dpList").querySelectorAll("[data-dp]")];
+  const list = rows.map((row) => ({
+    id: row.dataset.dpId || uid(),
+    name: row.querySelector("[data-dp-name]").value.trim(),
+    plan: row.querySelector("[data-dp-plan]").value,
+    n: parseInt(row.querySelector("[data-dp-n]").value, 10),
+    unit: row.querySelector("[data-dp-unit]").value,
+    fv: Core.FEATURE_VERSION,
+    features: Core.normalizeFeatures(
+      [...row.querySelectorAll("[data-dp-feat]:checked")].map(x => x.dataset.dpFeat)),
+  }));
+  return Core.normalizeDefaultPlans(list);
+}
+async function saveDefaultPlans(){
+  const list = readDefaultPlans();
+  const err = $("#dpErr");
+  if (list === null){
+    err.textContent = "راجع الخطط الافتراضية: الاسم مطلوب، ومدة الاشتراك محدد المدة يجب أن تكون صحيحة.";
+    err.classList.remove("hidden");
+    return;
+  }
+  err.classList.add("hidden");
+  S.defaultPlans = list;
+  dpDraft = null;
+  await save();
+  renderPresets(); renderDefaultPlans();
+  toast("تم حفظ الخطط الافتراضية");
 }
 
 /* ---------- tools ---------- */
 function renderTools(){
+  renderDefaultPlans();
   if (NATIVE){
     const i = nativeStore.info();
     $("#storeBox").classList.remove("hidden");
@@ -509,63 +915,149 @@ function renderTools(){
     $("#openDir").onclick = () => nativeStore.openFolder();
   }
   $("#bkInfo").textContent = S.lastBackup ? "آخر نسخة احتياطية: " + new Date(S.lastBackup).toLocaleString("ar-EG") : "لم تؤخذ أي نسخة احتياطية بعد.";
+  try {
+    const w = Core.wrapParams(S.wrapped);
+    $("#secInfo").textContent = "المفتاح الخاص مشفّر بكلمة السر (حماية إصدار " + w.version + ")، ولا يخرج أبدًا بصورته الأصلية: النسخة الاحتياطية تحمل صورته المشفّرة فقط. " +
+      "تُقفل الأداة تلقائيًا بعد 10 دقائق من الخمول، وتُبطأ محاولات كلمة السر الخاطئة تدريجيًا. " +
+      "ملف البيانات محمي ببصمة تحقق، وأي نسخة تالفة تُرفض دون المساس بالبيانات الحالية.";
+  } catch(e){ $("#secInfo").textContent = "تعذر قراءة حالة حماية المفتاح."; }
 }
-function backupNow(){
-  const blob = new Blob([JSON.stringify({...S, dirty:false}, null, 1)], {type:"application/json"});
+async function backupNow(){
+  // Export an allow-listed snapshot inside the checksum wrapper. The private
+  // key is exported only in its password-wrapped form, never in plaintext.
+  const now = Date.now();
+  const snapshot = { v:S.v, pub:S.pub, wrapped:S.wrapped, clients:S.clients,
+                     defaultPlans:S.defaultPlans,
+                     lastBackup:now, dirty:false, auth:S.auth };
+  const blob = new Blob([JSON.stringify(await Core.wrapDataFile(snapshot), null, 1)], {type:"application/json"});
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
   a.download = "licenses-backup-" + today() + ".json"; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-  S.lastBackup = Date.now(); S.dirty = false; persist();
+  S.lastBackup = now; S.dirty = false; await persist();
   renderBanner(); renderTools(); toast("تم تنزيل النسخة");
 }
 function renderBanner(){
   const el = $("#bkBanner");
   if (!S || !S.dirty){ el.classList.add("hidden"); return; }
   el.classList.remove("hidden");
-  $("#bkText").textContent = S.lastBackup ? "في تغييرات جديدة بعد آخر نسخة احتياطية." : "لم تأخذ نسخة احتياطية خارج الجهاز بعد. لو الجهاز ضاع أو اتعمله فورمات هتضيع البيانات والمفتاح.";
+  $("#bkText").textContent = S.lastBackup ? "توجد تغييرات جديدة بعد آخر نسخة احتياطية." : "لم تُؤخذ نسخة احتياطية خارج الجهاز بعد. فقدان الجهاز أو تهيئته يُفقد البيانات والمفتاح.";
 }
 function restoreFrom(file){
   const r = new FileReader();
-  r.onload = () => {
-    try {
-      const d = JSON.parse(r.result);
-      if (!d || !d.pub || !d.wrapped || !Array.isArray(d.clients)) throw 0;
-      if (S && S.clients.length && !confirm("سيتم استبدال البيانات الحالية بالنسخة المختارة. متابعة؟")) return;
-      S = d; S.dirty = false; priv = null; persist();
-      showGate("unlock"); toast("تمت الاستعادة، اكتب كلمة سر تلك النسخة");
-    } catch(e){ alert("الملف ليس نسخة احتياطية صالحة."); }
+  r.onload = async () => {
+    let result;
+    try { result = await Core.unwrapDataFile(JSON.parse(r.result)); }
+    catch(e){
+      // Fail-closed: a corrupt/tampered backup locks the vault and is
+      // refused. Current records, the wrapped key, and all existing
+      // backups are left exactly as they are.
+      const wasUnlocked = !vault.locked;
+      vault.lock("integrity");
+      alert(e && e.code === "unsupported"
+        ? "إصدار ملف النسخة الاحتياطية غير مدعوم في هذه الأداة. لم يتغير شيء."
+        : "النسخة الاحتياطية تالفة أو معدّلة، فتم رفضها. لم يتغير شيء في البيانات الحالية.");
+      if (wasUnlocked) lockNow("integrity");
+      return;
+    }
+    if (S && S.clients.length && !confirm("سيتم استبدال البيانات الحالية بالنسخة المختارة. متابعة؟")) return;
+    S = normalizeState(result.state);
+    vault.lock("restore");
+    await persist();   // stores the wrapper form (upgrades legacy backups)
+    showGate("unlock"); toast("تمت الاستعادة، اكتب كلمة سر تلك النسخة");
   };
   r.readAsText(file);
 }
 async function verifyBox(){
   const out = $("#vOut");
-  try {
-    const {ok, payload} = await verifyLicense($("#vLic").value);
-    out.innerHTML = ok
-      ? '<div class="note ok"><b>ترخيص أصلي.</b> صاحبه: ' + esc(payload.n) + ' — ينتهي يوم ' + esc(payload.e) + ' — صدر ' + esc(payload.i) + ' — تفعيل رقم ' + esc(payload.k) + '<br>الجهاز: <span class="mono">' + esc(payload.d) + '</span></div>'
-      : '<div class="note bad"><b>التوقيع غير صحيح.</b> الترخيص معدّل أو صادر من مفتاح آخر.</div>';
-  } catch(e){ out.innerHTML = '<div class="note bad">' + esc(e.message || "تعذر قراءة الترخيص") + '</div>'; }
+  const r = await Core.verifyLicense($("#vLic").value, S.pub, { expectedHw: $("#vHw").value });
+  if (!r.ok){
+    const msg = r.reason === "signature" ? "<b>التوقيع غير صحيح.</b> الترخيص معدّل أو صادر من مفتاح آخر."
+      : r.reason === "inconsistent" ? "<b>بيانات الترخيص غير متسقة.</b> لا تعتمد على هذا الكود."
+      : r.reason === "device-mismatch" ? "<b>هذا الترخيص مخصص لجهاز آخر.</b>"
+      : r.reason === "hardware-mismatch" ? "<b>بصمة العتاد لا تطابق هذا الترخيص.</b> الترخيص مرتبط بعتاد آخر، وتغيير العتاد يُبطله ويستلزم اشتراكًا جديدًا."
+      : "صيغة الترخيص غير صحيحة.";
+    out.innerHTML = '<div class="note bad">' + msg + '</div>';
+    return;
+  }
+  const p = r.payload;
+  const known = findByDevice(p.d);
+  const lifetime = Core.isLifetime(p);
+  const warnText = { "device-format":"صيغة كود الجهاز قديمة غير قياسية.", "expired":"هذا الترخيص منتهي.",
+                     "issued-in-future":"تاريخ الإصدار في المستقبل، راجع ساعة الجهاز.",
+                     "lifetime":"هذا ترخيص مدى الحياة، وهو مرتبط بعتاد جهاز واحد فقط. تغيير العتاد يُبطله ويستلزم اشتراكًا جديدًا.",
+                     "hardware-bound":"هذا الترخيص مرتبط ببصمة عتاد محددة، فلا يعمل على عتاد آخر." };
+  let html = '<div class="note ok"><b>ترخيص أصلي</b> (صيغة LIC' + r.version + '). صاحبه: ' + esc(p.n) +
+    ' — الخطة: ' + planLabel(Core.planOf(p)) +
+    (lifetime ? ' — لا ينتهي' : ' — ينتهي يوم ' + esc(p.e)) +
+    ' — صدر ' + esc(p.i) + ' — تفعيل رقم ' + esc(p.k) +
+    (r.version === 2 ? ' (السابق رقم ' + esc(p.p) + ')' : '') +
+    '<br>مزايا هذا الترخيص: ' + esc(featureStatesLabel(Core.featuresOf(p))) +
+    (p.f && p.fv === undefined ? '<br>ترخيص سابق كان يقفل المزامنة والتقارير والنواقص فقط، فبقية المزايا مفتوحة له.' : '') +
+    '<br>الجهاز: <span class="mono">' + esc(p.d) + '</span>' +
+    (p.hw ? '<br>بصمة العتاد: <span class="mono">' + esc(p.hw) + '</span>' : '') + '</div>';
+  if (known){
+    html += '<div class="note ' + (Core.isRevoked(known) ? "bad" : "info") + '">الجهاز مسجل باسم «' + esc(known.name) + '»' +
+      (Core.isRevoked(known) ? ' وهو <b>موقوف</b> حاليًا في هذه الأداة.' : '.') +
+      (known.acts.length && p.k < Core.nextChain(known).prevK ? ' هذا كود أقدم من آخر تفعيل مسجل.' :
+       known.acts.length && p.k > Core.nextChain(known).prevK ? ' تنبيه: رقم التفعيل أحدث مما هو مسجل هنا.' : '') + '</div>';
+  } else {
+    html += '<div class="note warn">الجهاز غير مسجل في هذه الأداة.</div>';
+  }
+  r.warnings.forEach(w => { if (warnText[w]) html += '<div class="note warn">' + warnText[w] + '</div>'; });
+  out.innerHTML = html;
 }
 
 /* ---------- render ---------- */
-function renderAll(){ renderClients(); renderBanner(); renderTools(); $("#cCount").textContent = S.clients.length; }
+function renderAll(){ renderClients(); renderBanner(); renderTools(); renderPresets(); $("#cCount").textContent = S.clients.length; }
 
 /* ---------- init ---------- */
-function init(){
+async function init(){
   if (!window.crypto || !crypto.subtle){
     document.body.innerHTML = '<div class="wrap"><div class="note bad">المتصفح لا يدعم التشفير المطلوب. افتح الملف بمتصفح حديث (Chrome أو Edge أو Firefox).</div></div>';
     return;
   }
-  $("#quick").innerHTML = [["يوم",1,"day"],["أسبوع",1,"week"],["شهر",1,"month"],["3 شهور",3,"month"],["6 شهور",6,"month"],["سنة",1,"year"]]
+  $("#quick").innerHTML = [["يوم",1,"day"],["أسبوع",1,"week"],["شهر",1,"month"],["ثلاثة أشهر",3,"month"],["ستة أشهر",6,"month"],["سنة",1,"year"]]
     .map(q => '<button type="button" class="chip-btn" data-n="' + q[1] + '" data-u="' + q[2] + '">' + q[0] + '</button>').join("");
-  $("#quick").onclick = e => { const b=e.target.closest("[data-n]"); if(!b) return; $("#amt").value=b.dataset.n; $("#unit").value=b.dataset.u; updatePreview(); };
-  ["dev","nm","amt","unit"].forEach(id => $("#"+id).addEventListener("input", updatePreview));
+  $("#quick").onclick = e => { const b=e.target.closest("[data-n]"); if(!b) return; $("#amt").value=b.dataset.n; $("#unit").value=b.dataset.u; $("#preset").value=""; updatePreview(); };
+  ["dev","nm","hw"].forEach(id => $("#"+id).addEventListener("input", updatePreview));
+  ["amt","unit"].forEach(id => $("#"+id).addEventListener("input", () => { $("#preset").value=""; updatePreview(); }));
+  document.querySelectorAll('input[name="plan"], #featRow input[data-feat]').forEach(el =>
+    el.addEventListener("change", () => { $("#preset").value=""; syncToggleStates($("#featRow")); updatePreview(); }));
+  $("#dpList").addEventListener("change", e => {
+    if (e.target.matches("[data-dp-feat]")) syncToggleStates($("#dpList"));
+  });
+  syncToggleStates(document);
+  $("#preset").addEventListener("change", applyPreset);
+  $("#dpSave").onclick = saveDefaultPlans;
+  $("#dpAdd").onclick = () => {
+    dpDraft = readDefaultPlans() || (dpDraft || S.defaultPlans).slice();
+    dpDraft.push({id:uid(), name:"خطة افتراضية جديدة", plan:"term", n:12, unit:"month",
+                  fv:Core.FEATURE_VERSION, features:Core.FEATURES.slice()});
+    renderDefaultPlans();
+  };
+  $("#dpAddPresets").onclick = () => {
+    // Add any built-in preset (incl. the free limited promo) not already in
+    // the list, e.g. for data created before those presets existed. Nothing
+    // is saved until the owner presses حفظ, and deleted presets stay deleted
+    // unless this button is pressed again.
+    dpDraft = readDefaultPlans() || (dpDraft || S.defaultPlans).slice();
+    const have = new Set(dpDraft.map(p => p.id));
+    const missing = Core.seedDefaultPlans().filter(p => !have.has(p.id));
+    if (!missing.length){ toast("الخطط الجاهزة موجودة كلها"); return; }
+    dpDraft.push(...missing);
+    renderDefaultPlans();
+    toast("أُضيفت الخطط الجاهزة، اضغط حفظ لتثبيتها");
+  };
+  $("#featAll").onclick = () => { setFeatures(Core.FEATURES); $("#preset").value=""; updatePreview(); };
+  $("#featNone").onclick = () => { setFeatures([]); $("#preset").value=""; updatePreview(); };
   $("#issueBtn").onclick = issue;
   $("#gateBtn").onclick = gateSubmit;
   ["pw","pw2"].forEach(id => $("#"+id).addEventListener("keydown", e => { if (e.key==="Enter") gateSubmit(); }));
-  $("#lockBtn").onclick = lockNow;
+  $("#lockBtn").onclick = () => lockNow("manual");
   document.querySelectorAll("nav.tabs button").forEach(b => b.onclick = () => setTab(b.dataset.tab));
   $("#q").addEventListener("input", renderClients);
+  $("#filter").addEventListener("change", renderClients);
+  ["pointerdown","keydown"].forEach(ev => document.addEventListener(ev, () => { if (!vault.locked) armIdleLock(); }, {passive:true}));
   $("#rows").onclick = e => {
     const r = e.target.closest("[data-renew]"), o = e.target.closest("[data-open]");
     if (r) renewClient(r.dataset.renew); else if (o) openClient(o.dataset.open);
@@ -577,10 +1069,19 @@ function init(){
   $("#vBtn").onclick = verifyBox;
   if (!NATIVE) window.addEventListener("beforeunload", e => { if (S && S.dirty && S.clients.length){ e.preventDefault(); e.returnValue = ""; } });
 
-  S = load();
-  showGate(S && S.wrapped ? "unlock" : "setup");
+  const loaded = await load();
+  if (loaded && loaded.corrupt){
+    vault.lock("integrity");
+    showGate("corrupt");   // refuse; never offer setup over existing data
+  } else if (loaded && loaded.state){
+    S = normalizeState(loaded.state);
+    if (loaded.legacy){ legacyNote = true; await persist(); }  // upgrade once, in place
+    showGate("unlock");
+  } else {
+    showGate("setup");
+  }
 }
-init();
+init().catch(() => { vault.lock("integrity"); showGate("corrupt"); });
 </script>
 </body>
 </html>

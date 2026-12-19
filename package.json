@@ -1,13 +1,14 @@
 {
   "name": "license-tool",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "private": true,
   "description": "Offline license issuing tool",
   "author": "Shop",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder --win portable --x64 --publish never"
+    "dist": "electron-builder --win portable --x64 --publish never",
+    "test": "node --test tests/license-core.test.js tests/vault.test.js"
   },
   "devDependencies": {
     "electron": "^43.0.0",
@@ -16,8 +17,18 @@
   "build": {
     "appId": "com.shop.licensetool",
     "productName": "LicenseTool",
-    "directories": { "output": "release" },
-    "files": ["main.js", "preload.js", "app/**", "package.json"],
-    "win": { "target": "portable", "artifactName": "LicenseTool-${version}.exe" }
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "app/**",
+      "package.json"
+    ],
+    "win": {
+      "target": "portable",
+      "artifactName": "LicenseTool-${version}.exe"
+    }
   }
 }
